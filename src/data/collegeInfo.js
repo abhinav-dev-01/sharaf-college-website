@@ -1,0 +1,88 @@
+export const COLLEGE_INFO = {
+  name: 'Sharaf Arts & Science College',
+  shortName: 'Sharaf College',
+  tagline: 'Building Knowledge. Shaping Futures.',
+  established: '2003',
+  affiliation: 'Kannur University',
+  status: 'Self-Financing Arts & Science College (Approved by the Government of Kerala)',
+  management: {
+    name: 'Khidmath Organisation of Padne (KOP)',
+    shortName: 'KOP',
+    description:
+      'Established and managed by the Khidmath Organisation of Padne (KOP), a community educational trust dedicated to expanding accessible higher education in Padanna and neighbouring regions of Kasaragod.',
+  },
+  location: {
+    short: 'Padanna, Kasaragod, Kerala',
+    addressLine1: 'Kolangattumala, Kaithakkadu P.O.',
+    addressLine2: 'Via Cheruvathur, Padanna',
+    district: 'Kasaragod District',
+    state: 'Kerala',
+    country: 'India',
+    pinCode: '671313',
+    fullAddress:
+      'Sharaf Arts & Science College, Kolangattumala, Kaithakkadu P.O., Via Cheruvathur, Padanna, Kasaragod District, Kerala, India – 671313',
+    // Approximate coordinates for Padanna / Kaithakkadu area; verify exact campus pin on Google Business Profile
+    coordinates: {
+      latitude: 12.1765,
+      longitude: 75.1458,
+    },
+    googleMapsQuery:
+      'https://www.google.com/maps/search/?api=1&query=Sharaf+Arts+and+Science+College+Padanna+Kasaragod+Kerala',
+    googleMapsEmbedUrl:
+      'https://www.google.com/maps?q=12.1765,75.1458&z=15&output=embed',
+    nearestTown: 'Cheruvathur (approx. 5 km)',
+    nearestRailway: 'Cheruvathur Railway Station',
+  },
+  contact: {
+    phones: ['0467-2277959', '0467-2262800'],
+    primaryPhone: '0467-2277959',
+    // Verify active WhatsApp admissions desk number or set VITE_WHATSAPP_NUMBER in .env
+    whatsapp: import.meta.env?.VITE_WHATSAPP_NUMBER || '919495870377',
+    emails: ['mail@sharafcollege.com', 'sascpadne@gmail.com'],
+    primaryEmail: 'mail@sharafcollege.com',
+    officeHours: [
+      { days: 'Monday – Friday', time: '9:30 AM – 4:30 PM (Verify with College Office)' },
+      { days: 'Saturday', time: '9:30 AM – 1:00 PM (Office Hours — Verify before visiting)' },
+      { days: 'Sunday & Public Holidays', time: 'Closed' },
+    ],
+  },
+  principal: {
+    name: '[Principal Name — To Be Updated]',
+    designation: 'Principal, Sharaf Arts & Science College, Padanna',
+    isPlaceholder: true,
+    message: [
+      'Welcome to Sharaf Arts & Science College, Padanna. Since our establishment in 2003 under the Khidmath Organisation of Padne (KOP), our institution has been committed to bringing quality higher education within reach of students across Padanna and Kasaragod district.',
+      'Affiliated with Kannur University, our undergraduate and postgraduate programmes combine academic rigour, practical laboratory training, and ethical values to prepare learners for higher studies, careers, and responsible citizenship.',
+      '[Placeholder Notice: This message is prepared for review and personalisation by the current Principal of Sharaf Arts & Science College.]',
+    ],
+  },
+  vision:
+    'To nurture an inclusive, academically vibrant learning community in Kasaragod that empowers students with knowledge, scientific temper, ethical integrity, and professional competence.',
+  mission: [
+    'Expand access to quality undergraduate and postgraduate education in Padanna and surrounding regions, with special encouragement for first-generation and women learners.',
+    'Deliver Kannur University curricula supported by well-equipped laboratories, library resources, and attentive faculty mentorship.',
+    'Promote holistic development through co-curricular seminars, community engagement, sports, and cultural activities.',
+  ],
+  academicPhilosophy:
+    'Guided by Kannur University’s academic framework, Sharaf Arts & Science College emphasises conceptual clarity, hands-on laboratory practice in life sciences and commerce computing, continuous internal mentoring, and a disciplined, welcoming campus culture.',
+  history: [
+    {
+      year: '2003',
+      title: 'Foundation of the Institution',
+      description:
+        'Sharaf Arts & Science College was established in 2003 by the Khidmath Organisation of Padne (KOP) to address higher education access in Padanna and nearby coastal communities, particularly encouraging higher education opportunities for young women.',
+    },
+    {
+      year: 'Affiliation',
+      title: 'Kannur University Recognition',
+      description:
+        'Approved by the Government of Kerala as a self-financing institution and affiliated with Kannur University, offering undergraduate and postgraduate programmes across Management, Commerce, Computer Applications, and Microbiology.',
+    },
+    {
+      year: 'Present',
+      title: 'Growing Regional Hub',
+      description:
+        'Serving students from Padanna, Cheruvathur, Trikaripur, and wider Kasaragod district with dedicated science laboratories, computer facilities, and academic support.',
+    },
+  ],
+};

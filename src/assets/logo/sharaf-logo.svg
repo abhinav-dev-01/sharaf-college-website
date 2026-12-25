@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none" role="img" aria-label="Sharaf Arts and Science College Emblem">
+  <rect width="120" height="120" rx="28" fill="#174B35" />
+  <rect x="6" y="6" width="108" height="108" rx="22" stroke="#D5EBDD" stroke-opacity="0.35" stroke-width="2" />
+  <path d="M60 22L90 34V61C90 79.5 76.8 93.2 60 99C43.2 93.2 30 79.5 30 61V34L60 22Z" fill="#2E7D50" stroke="#E8F5E9" stroke-width="2.5" />
+  <path d="M43 52C48 49 54 49.5 60 53.5C66 49.5 72 49 77 52V71C72 68.5 66 69 60 72.5C54 69 48 68.5 43 71V52Z" fill="#FFFFFF" />
+  <path d="M60 53.5V72.5" stroke="#174B35" stroke-width="2" stroke-linecap="round" />
+  <circle cx="60" cy="39" r="5" fill="#E8F5E9" />
+  <path d="M47 80C52 84.5 68 84.5 73 80" stroke="#D5EBDD" stroke-width="2.5" stroke-linecap="round" />
+</svg>
