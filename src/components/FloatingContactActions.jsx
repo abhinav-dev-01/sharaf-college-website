@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { COLLEGE_INFO } from '../data/collegeInfo';
+import { buildWhatsappUrl } from '../utils/whatsapp';
 
 export default function FloatingContactActions() {
   const { pathname } = useLocation();
@@ -41,9 +42,9 @@ export default function FloatingContactActions() {
 
   const isVisible = !isHome || showOnHome;
 
-  const whatsappUrl = `https://wa.me/${COLLEGE_INFO.contact.whatsapp}?text=${encodeURIComponent(
+  const whatsappUrl = buildWhatsappUrl(
     'Hello, I would like to enquire about admissions at Sharaf Arts & Science College, Padanna.'
-  )}`;
+  );
   const telUrl = `tel:${COLLEGE_INFO.contact.primaryPhone.replace(/-/g, '')}`;
 
   return (

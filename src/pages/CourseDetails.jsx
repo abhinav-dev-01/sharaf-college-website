@@ -15,6 +15,7 @@ import CourseCard from '../components/CourseCard';
 import { ALL_COURSES, COURSES } from '../data/courses';
 import { COLLEGE_INFO } from '../data/collegeInfo';
 import { buildBreadcrumbSchema, buildCourseSchema } from '../utils/structuredData';
+import { buildCourseWhatsappUrl } from '../utils/whatsapp';
 import NotFound from './NotFound';
 
 export default function CourseDetails() {
@@ -26,6 +27,7 @@ export default function CourseDetails() {
   }
 
   const relatedCourses = COURSES.filter((c) => c.slug !== course.slug).slice(0, 3);
+  const courseWhatsappUrl = buildCourseWhatsappUrl(course);
   const breadcrumbs = [
     { name: 'Academics', path: '/academics' },
     { name: course.shortName, path: `/courses/${course.slug}` },
@@ -80,13 +82,15 @@ export default function CourseDetails() {
             <p className="mt-4 text-base leading-relaxed text-ink-muted">{course.summary}</p>
 
             <div className="mt-6 flex flex-wrap gap-3">
-              <Link
-                to={`/enquiry?course=${encodeURIComponent(course.name)}`}
+              <a
+                href={courseWhatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="btn-primary"
               >
                 <span>Enquire Now</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </Link>
+              </a>
               <Link to="/academics" className="btn-secondary">
                 <span>All Programmes</span>
               </Link>
@@ -205,12 +209,14 @@ export default function CourseDetails() {
                 Admission Information
               </h2>
               <p className="mt-2 text-sm leading-relaxed text-ink-muted">{course.admissionNote}</p>
-              <Link
-                to={`/enquiry?course=${encodeURIComponent(course.name)}`}
+              <a
+                href={courseWhatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="btn-primary mt-5 w-full justify-center"
               >
-                <span>Enquire for This Course</span>
-              </Link>
+                <span>WhatsApp Enquiry</span>
+              </a>
             </div>
           </aside>
         </div>

@@ -8,7 +8,6 @@ import {
   CheckCircle2,
   ChevronDown,
   ChevronUp,
-  FlaskConical,
   GraduationCap,
   MapPin,
   Microscope,
@@ -292,38 +291,6 @@ export default function Home() {
 
           {/* 7. Campus Life Gallery */}
           <HomeGallerySection />
-
-          {/* 8. Student Achievements */}
-          <section className="bg-white py-12 sm:py-14">
-            <div className="container-page">
-              {/* Student Achievements — Honest verified/placeholder section without fabricated claims */}
-              <div className="rounded-panel border border-surface-border bg-[#F6F9F6] p-6 sm:p-8">
-                <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-center">
-                  <div className="lg:col-span-8">
-                    <div className="inline-flex items-center gap-2 rounded-full bg-[#E8F5E9] px-3 py-1 text-xs font-semibold text-[#174B35]">
-                      <FlaskConical className="h-3.5 w-3.5 text-[#2E7D50]" aria-hidden="true" />
-                      <span>Student Achievements &amp; Co-Curricular Growth</span>
-                    </div>
-                    <h3 className="mt-3 font-heading text-xl sm:text-2xl font-bold text-[#174B35]">
-                      Celebrating Academic Progress &amp; Campus Participation
-                    </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-ink-muted">
-                      Sharaf Arts &amp; Science College encourages student participation in Kannur
-                      University examinations, science seminars, arts festivals, and inter-collegiate
-                      sports. Verified university rank lists, student awards, and alumni milestones
-                      will be published here directly by the College Office.
-                    </p>
-                  </div>
-                  <div className="lg:col-span-4 flex lg:justify-end">
-                    <Link to="/contact" className="btn-secondary">
-                      <span>Contact Academic Office</span>
-                      <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                    </Link>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </section>
 
           {/* 8B. Frequently Asked Questions (Homepage Only) */}
           <HomeFaqSection />

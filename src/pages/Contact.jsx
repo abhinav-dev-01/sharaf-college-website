@@ -171,7 +171,7 @@ export default function Contact() {
                   </span>
                   <div>
                     <h2 className="font-heading text-sm sm:text-base font-bold text-[#174B35]">
-                      Phone Numbers
+                      Phone &amp; WhatsApp
                     </h2>
                     <div className="mt-1 flex flex-wrap gap-x-4 gap-y-1 text-xs sm:text-sm">
                       {COLLEGE_INFO.contact.phones.map((phone) => (
@@ -180,9 +180,17 @@ export default function Contact() {
                           href={`tel:${phone.replace(/-/g, '')}`}
                           className="font-medium text-[#2E7D50] hover:text-[#174B35]"
                         >
-                          {phone}
+                          Call: {phone}
                         </a>
                       ))}
+                      <a
+                        href={`https://wa.me/${COLLEGE_INFO.contact.whatsapp}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="font-medium text-[#2E7D50] hover:text-[#174B35]"
+                      >
+                        WhatsApp: {COLLEGE_INFO.contact.whatsappDisplay}
+                      </a>
                     </div>
                   </div>
                 </div>
@@ -384,10 +392,9 @@ export default function Contact() {
               {submitResult && (
                 <div
                   role="status"
-                  className={`mt-5 rounded-xl border p-4 text-sm ${
-                    submitResult.status === 'success'
-                      ? 'border-[#2E7D50]/40 bg-[#E8F5E9] text-[#174B35]'
-                      : submitResult.status === 'unconfigured'
+                  className={`mt-5 rounded-xl border p-4 text-sm ${submitResult.status === 'success'
+                    ? 'border-[#2E7D50]/40 bg-[#E8F5E9] text-[#174B35]'
+                    : submitResult.status === 'unconfigured'
                       ? 'border-amber-200 bg-amber-50 text-amber-900'
                       : 'border-red-200 bg-red-50 text-red-900'
                     }`}
@@ -410,11 +417,11 @@ export default function Contact() {
                             <span>Open in Email App</span>
                           </a>
                           <a
-                            href="tel:04672277959"
+                            href={`tel:${COLLEGE_INFO.contact.primaryPhone.replace(/-/g, '')}`}
                             className="inline-flex items-center gap-1.5 rounded-lg border border-[#E4EBE5] bg-white px-4 py-2 text-xs font-semibold text-[#174B35] hover:bg-[#F6F9F6]"
                           >
                             <Phone className="h-3.5 w-3.5" aria-hidden="true" />
-                            <span>Call 0467-2277959</span>
+                            <span>Call {COLLEGE_INFO.contact.primaryPhone}</span>
                           </a>
                         </div>
                       )}

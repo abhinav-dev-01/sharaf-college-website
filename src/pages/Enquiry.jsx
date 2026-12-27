@@ -14,6 +14,7 @@ import { buildBreadcrumbSchema, buildCollegeSchema } from '../utils/structuredDa
 import { COLLEGE_INFO } from '../data/collegeInfo';
 import { COURSES } from '../data/courses';
 import { validateEnquiryForm } from '../utils/formHandler';
+import { buildWhatsappUrl as buildCollegeWhatsappUrl } from '../utils/whatsapp';
 
 function WhatsAppIcon({ className = 'h-4 w-4' }) {
   return (
@@ -80,9 +81,7 @@ export default function Enquiry() {
       `Programme: ${fields.course}`,
       `Message: ${fields.message.trim()}`,
     ];
-    return `https://wa.me/${COLLEGE_INFO.contact.whatsapp}?text=${encodeURIComponent(
-      lines.join('\n')
-    )}`;
+    return buildCollegeWhatsappUrl(lines.join('\n'));
   };
 
   const handleWhatsappEnquiry = (e) => {

@@ -34,12 +34,12 @@ export const COLLEGE_INFO = {
     nearestRailway: 'Cheruvathur Railway Station',
   },
   contact: {
-    phones: ['0467-2277959', '0467-2262800'],
-    primaryPhone: '0467-2277959',
-    // Verify active WhatsApp admissions desk number or set VITE_WHATSAPP_NUMBER in .env
-    whatsapp: import.meta.env?.VITE_WHATSAPP_NUMBER || '919495870377',
-    emails: ['mail@sharafcollege.com', 'sascpadne@gmail.com'],
-    primaryEmail: 'mail@sharafcollege.com',
+    phones: ['04672080800'],
+    primaryPhone: '04672080800',
+    whatsapp: import.meta.env?.VITE_WHATSAPP_NUMBER || '919048485252',
+    whatsappDisplay: '9048485252',
+    emails: ['sascpadne@gmail.com'],
+    primaryEmail: 'sascpadne@gmail.com',
     officeHours: [
       { days: 'Monday – Friday', time: '9:30 AM – 4:30 PM (Verify with College Office)' },
       { days: 'Saturday', time: '9:30 AM – 1:00 PM (Office Hours — Verify before visiting)' },

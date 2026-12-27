@@ -31,7 +31,7 @@ const FAQ_ITEMS = [
   {
     question: 'What are the College Office hours for enquiries?',
     answer:
-      'The College Office is open Monday to Friday from 9:30 AM to 4:30 PM and on Saturday from 9:30 AM to 1:00 PM. Confirm office timings before visiting on 0467-2277959.',
+      'The College Office is open Monday to Friday from 9:30 AM to 4:30 PM and on Saturday from 9:30 AM to 1:00 PM. Confirm office timings before visiting on 04672080800.',
   },
 ];
 

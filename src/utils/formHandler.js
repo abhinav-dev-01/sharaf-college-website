@@ -40,7 +40,7 @@ export function validateEnquiryForm(fields, type = 'admission') {
   return errors;
 }
 
-export function buildMailtoFallback(fields, type = 'admission', recipientEmail = 'mail@sharafcollege.com') {
+export function buildMailtoFallback(fields, type = 'admission', recipientEmail = 'sascpadne@gmail.com') {
   const subject =
     type === 'admission'
       ? `Admission Enquiry - ${fields.course || 'Program'} - ${fields.studentName || 'Applicant'}`
@@ -104,7 +104,7 @@ export async function submitFormPayload(fields, type = 'admission') {
     if (!response.ok) {
       return {
         status: 'error',
-        message: `Submission could not be completed (server returned status ${response.status}). Please email mail@sharafcollege.com or call 0467-2277959.`,
+        message: `Submission could not be completed (server returned status ${response.status}). Please email sascpadne@gmail.com or call 04672080800.`,
         mailtoUrl: buildMailtoFallback(fields, type),
       };
     }
