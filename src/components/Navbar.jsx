@@ -51,7 +51,7 @@ export default function Navbar() {
         </Link>
 
         {/* Desktop Links */}
-        <div className="hidden xl:flex items-center gap-1">
+        <div className="hidden lg:flex items-center gap-1">
           {NAV_ITEMS.map((item) => (
             <NavLink
               key={item.to}
@@ -97,7 +97,7 @@ export default function Navbar() {
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="inline-flex xl:hidden items-center justify-center rounded-xl border border-surface-border bg-white p-2.5 text-primary-dark hover:bg-primary-light"
+            className="inline-flex lg:hidden items-center justify-center rounded-xl border border-surface-border bg-white p-2.5 text-primary-dark hover:bg-primary-light"
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileOpen}
           >
@@ -114,7 +114,7 @@ export default function Navbar() {
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.2 }}
-            className="xl:hidden overflow-hidden border-t border-surface-border bg-white"
+            className="lg:hidden overflow-hidden border-t border-surface-border bg-white"
           >
             <div className="container-page py-4 space-y-1">
               {NAV_ITEMS.map((item) => (

@@ -112,32 +112,32 @@ export default function Home() {
               transition={{ duration: 0.45 }}
               className="max-w-2xl"
             >
-              <span className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-1.5 text-xs sm:text-sm font-medium text-[#E8F5E9] backdrop-blur-sm">
-                <GraduationCap className="h-4 w-4 text-[#D5EBDD]" aria-hidden="true" />
+              <span className="inline-flex flex-wrap items-center gap-1.5 sm:gap-2 rounded-full border border-white/25 bg-white/10 px-3 sm:px-4 py-1.5 text-[11px] sm:text-sm font-medium text-[#E8F5E9] backdrop-blur-sm">
+                <GraduationCap className="h-3.5 w-3.5 sm:h-4 sm:w-4 shrink-0 text-[#D5EBDD]" aria-hidden="true" />
                 <span>Affiliated to {COLLEGE_INFO.affiliation} • Established {COLLEGE_INFO.established}</span>
               </span>
 
-              <h1 className="mt-5 font-heading text-3xl sm:text-5xl lg:text-[54px] font-bold tracking-tight text-white leading-[1.15]">
+              <h1 className="mt-5 font-heading text-[28px] sm:text-5xl lg:text-[54px] font-bold tracking-tight text-white leading-[1.15]">
                 {COLLEGE_INFO.tagline}
               </h1>
 
-              <p className="mt-5 max-w-2xl text-base sm:text-lg leading-relaxed text-white/95">
+              <p className="mt-4 sm:mt-5 max-w-2xl text-sm sm:text-lg leading-relaxed text-white/95">
                 Welcome to {COLLEGE_INFO.name}, {COLLEGE_INFO.location.short}. Empowering students
                 across Kasaragod with quality undergraduate and postgraduate education in
                 Microbiology, Commerce, Management, and Computer Applications.
               </p>
 
-              <div className="mt-8 flex flex-wrap items-center gap-3.5">
+              <div className="mt-7 sm:mt-8 flex flex-wrap items-center gap-3 sm:gap-3.5">
                 <Link
                   to="/academics"
-                  className="inline-flex items-center gap-2 rounded-xl bg-white px-6 py-3.5 text-sm font-semibold text-[#174B35] shadow-md transition-colors hover:bg-[#E8F5E9]"
+                  className="inline-flex items-center gap-2 rounded-xl bg-white px-5 py-3 sm:px-6 sm:py-3.5 text-sm font-semibold text-[#174B35] shadow-md transition-colors hover:bg-[#E8F5E9]"
                 >
                   <span>Explore Courses</span>
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
                 <Link
                   to="/contact"
-                  className="inline-flex items-center gap-2 rounded-xl border border-white/60 bg-transparent px-6 py-3.5 text-sm font-semibold text-white backdrop-blur-sm transition-colors hover:bg-white/15"
+                  className="inline-flex items-center gap-2 rounded-xl border border-white/60 bg-transparent px-5 py-3 sm:px-6 sm:py-3.5 text-sm font-semibold text-white backdrop-blur-sm transition-colors hover:bg-white/15"
                 >
                   <span>Contact Us</span>
                 </Link>
@@ -247,7 +247,7 @@ export default function Home() {
                 align="center"
               />
 
-          <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
+          <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {visibleFacilities.map((facility, idx) => (
               <motion.div
                 key={facility.id}

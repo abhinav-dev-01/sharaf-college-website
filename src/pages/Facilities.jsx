@@ -38,7 +38,7 @@ export default function Facilities() {
       </section>
 
       <section className="bg-white section-padding">
-        <div className="container-page grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
+        <div className="container-page grid grid-cols-1 gap-6 lg:gap-8 md:grid-cols-2 lg:grid-cols-3">
           {FACILITIES.map((facility) => (
             <FacilityCard key={facility.id} facility={facility} />
           ))}

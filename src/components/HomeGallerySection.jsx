@@ -56,7 +56,7 @@ function AchieverScrollCard({
       tabIndex={isDuplicate ? -1 : 0}
       onClick={onSelect}
       aria-label={`Open ${achiever.programme} achiever photo preview`}
-      className={`group relative block h-[140px] sm:h-[154px] w-[210px] sm:w-[230px] shrink-0 overflow-hidden rounded-2xl border border-[#E4EBE5] bg-white shadow-soft transition-all duration-300 hover:-translate-y-1 hover:border-[#2E7D50]/45 hover:shadow-card focus-visible:outline-[#2E7D50] ${className}`}
+      className={`group relative block h-[124px] sm:h-[144px] w-[190px] sm:w-[230px] shrink-0 overflow-hidden rounded-2xl border border-[#E4EBE5] bg-white shadow-soft transition-all duration-300 hover:-translate-y-1 hover:border-[#2E7D50]/45 hover:shadow-card focus-visible:outline-[#2E7D50] ${className}`}
     >
       <img
         src={achiever.image}
@@ -300,7 +300,7 @@ export default function HomeGallerySection() {
           </div>
         ) : (
           /* Masonry Grid View */
-          <div className="mt-6 columns-2 gap-4 md:columns-3">
+          <div className="mt-6 columns-2 gap-3 sm:gap-4 md:columns-3">
             {filteredPhotos.map((item, idx) => {
               const aspectClass =
                 MASONRY_HEIGHT_CLASSES[idx % MASONRY_HEIGHT_CLASSES.length];
