@@ -80,8 +80,11 @@ export default function CourseDetails() {
             <p className="mt-4 text-base leading-relaxed text-ink-muted">{course.summary}</p>
 
             <div className="mt-6 flex flex-wrap gap-3">
-              <Link to="/contact" className="btn-primary">
-                <span>Contact College Office</span>
+              <Link
+                to={`/enquiry?course=${encodeURIComponent(course.name)}`}
+                className="btn-primary"
+              >
+                <span>Enquire Now</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
               <Link to="/academics" className="btn-secondary">
@@ -203,10 +206,10 @@ export default function CourseDetails() {
               </h2>
               <p className="mt-2 text-sm leading-relaxed text-ink-muted">{course.admissionNote}</p>
               <Link
-                to="/contact"
+                to={`/enquiry?course=${encodeURIComponent(course.name)}`}
                 className="btn-primary mt-5 w-full justify-center"
               >
-                <span>Contact College Office</span>
+                <span>Enquire for This Course</span>
               </Link>
             </div>
           </aside>

@@ -50,3 +50,27 @@
     @apply inline-flex items-center justify-center gap-2 rounded-xl border border-primary/25 bg-white px-5 py-3 text-sm font-semibold text-primary-dark transition-colors duration-200 hover:border-primary hover:bg-primary-light;
   }
 }
+
+@keyframes achievers-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-achievers-marquee {
+  animation: achievers-marquee 38s linear infinite;
+}
+
+.animate-achievers-marquee:hover,
+.animate-achievers-marquee:focus-within {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-achievers-marquee {
+    animation: none;
+  }
+}

@@ -91,6 +91,17 @@ export const PAGE_SEO = {
       'College in Kaithakkadu Padanna Kasaragod',
     ],
   },
+  enquiry: {
+    title: 'Academic & Admission Enquiry | Sharaf Arts & Science College',
+    description:
+      'Enquire about UG and PG degree programmes (BBA Travel & Tourism Management, B.Com Computer Application, BCA, B.Sc. Microbiology, M.Sc. Microbiology) at Sharaf Arts & Science College, Padanna.',
+    path: '/enquiry',
+    keywords: [
+      'Sharaf College Admission Enquiry',
+      'Degree Admission Padanna Kasaragod',
+      'Kannur University CAP Enquiry Sharaf College',
+    ],
+  },
   notFound: {
     title: 'Page Not Found | Sharaf Arts & Science College',
     description:

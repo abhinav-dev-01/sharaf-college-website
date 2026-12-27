@@ -12,6 +12,7 @@ const CourseDetails = lazy(() => import('./pages/CourseDetails'));
 const Facilities = lazy(() => import('./pages/Facilities'));
 const Gallery = lazy(() => import('./pages/Gallery'));
 const Contact = lazy(() => import('./pages/Contact'));
+const Enquiry = lazy(() => import('./pages/Enquiry'));
 const NotFound = lazy(() => import('./pages/NotFound'));
 
 function PageFallback() {
@@ -38,6 +39,7 @@ export default function App() {
             <Route path="/facilities" element={<Facilities />} />
             <Route path="/gallery" element={<Gallery />} />
             <Route path="/contact" element={<Contact />} />
+            <Route path="/enquiry" element={<Enquiry />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </Suspense>

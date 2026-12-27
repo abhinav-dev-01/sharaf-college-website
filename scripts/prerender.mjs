@@ -21,6 +21,7 @@ const STATIC_ROUTES = [
   '/facilities',
   '/gallery',
   '/contact',
+  '/enquiry',
   ...COURSES_SLUGS.map((slug) => `/courses/${slug}`),
 ];
 

@@ -26,6 +26,7 @@ export default function WelcomeAboutSection() {
 
   return (
     <section
+      id="home-welcome"
       aria-label="About Sharaf Arts & Science College"
       className="rounded-t-[24px] sm:rounded-t-[32px] border-t border-b border-surface-border bg-white py-14 sm:py-16 lg:py-20 overflow-x-clip"
     >

@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import {
@@ -5,6 +6,8 @@ import {
   BookOpen,
   Building2,
   CheckCircle2,
+  ChevronDown,
+  ChevronUp,
   FlaskConical,
   GraduationCap,
   MapPin,
@@ -17,6 +20,7 @@ import SectionTitle from '../components/SectionTitle';
 import FacilityCard from '../components/FacilityCard';
 import HomeGallerySection from '../components/HomeGallerySection';
 import HomeAcademicsSection from '../components/HomeAcademicsSection';
+import HomeFaqSection from '../components/HomeFaqSection';
 import PrincipalMessageSection from '../components/PrincipalMessageSection';
 import WelcomeAboutSection from '../components/WelcomeAboutSection';
 import { PAGE_SEO } from '../utils/seoConfig';
@@ -52,7 +56,9 @@ const WHY_CHOOSE_ITEMS = [
 ];
 
 export default function Home() {
-  const featuredFacilities = FACILITIES.slice(0, 3);
+  const [visibleFacilitiesCount, setVisibleFacilitiesCount] = useState(3);
+  const visibleFacilities = FACILITIES.slice(0, visibleFacilitiesCount);
+  const hasMoreFacilities = visibleFacilitiesCount < FACILITIES.length;
   const prefersReducedMotion = useReducedMotion();
   const { scrollY } = useScroll();
   const heroScale = useTransform(scrollY, [0, 460], [1, 0.96]);
@@ -145,184 +151,217 @@ export default function Home() {
           {/* 2. Welcome / About the College — Overlapping Image Composition */}
           <WelcomeAboutSection />
 
-      {/* 3. Principal's Message — Overlapping Portrait Card Layout */}
-      <PrincipalMessageSection />
+          {/* 3. Principal's Message — Overlapping Portrait Card Layout */}
+          <PrincipalMessageSection />
 
-      {/* 3B. About the Institution (Retained Separately) */}
-      <section className="border-b border-surface-border bg-white py-12 sm:py-14">
-        <div className="container-page">
-          <div className="rounded-panel border border-surface-border bg-[#E8F5E9] p-6 sm:p-8 lg:p-10">
-            <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-center">
-              <div className="lg:col-span-7">
-                <span className="inline-block rounded-full bg-white px-3 py-1 text-xs font-semibold text-[#174B35]">
-                  About the Institution
-                </span>
-                <h2 className="mt-3 font-heading text-2xl font-bold text-[#174B35]">
-                  Serving Padanna &amp; Kasaragod Since 2003
-                </h2>
-                <p className="mt-3 text-sm sm:text-base leading-relaxed text-ink-muted">
-                  {COLLEGE_INFO.management.description}
-                </p>
-              </div>
-
-              <div className="lg:col-span-5 flex flex-col justify-between gap-5">
-                <ul className="space-y-2.5 text-sm text-ink">
-                  <li className="flex items-start gap-2">
-                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#2E7D50]" aria-hidden="true" />
-                    <span>{COLLEGE_INFO.status}</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#2E7D50]" aria-hidden="true" />
-                    <span>
-                      {COLLEGE_INFO.location.addressLine1}, {COLLEGE_INFO.location.addressLine2},{' '}
-                      {COLLEGE_INFO.location.district}
+          {/* 3B. About the Institution (Retained Separately) */}
+          <section className="border-b border-surface-border bg-white py-12 sm:py-14">
+            <div className="container-page">
+              <div className="rounded-panel border border-surface-border bg-[#E8F5E9] p-6 sm:p-8 lg:p-10">
+                <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-center">
+                  <div className="lg:col-span-7">
+                    <span className="inline-block rounded-full bg-white px-3 py-1 text-xs font-semibold text-[#174B35]">
+                      About the Institution
                     </span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <BookOpen className="mt-0.5 h-4 w-4 shrink-0 text-[#2E7D50]" aria-hidden="true" />
-                    <span>Undergraduate &amp; Postgraduate Degree Programmes</span>
-                  </li>
-                </ul>
+                    <h2 className="mt-3 font-heading text-2xl font-bold text-[#174B35]">
+                      Serving Padanna &amp; Kasaragod Since 2003
+                    </h2>
+                    <p className="mt-3 text-sm sm:text-base leading-relaxed text-ink-muted">
+                      {COLLEGE_INFO.management.description}
+                    </p>
+                  </div>
 
-                <Link to="/about" className="btn-primary w-full sm:w-auto self-start">
-                  <span>Institutional History &amp; Vision</span>
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </Link>
+                  <div className="lg:col-span-5 flex flex-col justify-between gap-5">
+                    <ul className="space-y-2.5 text-sm text-ink">
+                      <li className="flex items-start gap-2">
+                        <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#2E7D50]" aria-hidden="true" />
+                        <span>{COLLEGE_INFO.status}</span>
+                      </li>
+                      <li className="flex items-start gap-2">
+                        <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#2E7D50]" aria-hidden="true" />
+                        <span>
+                          {COLLEGE_INFO.location.addressLine1}, {COLLEGE_INFO.location.addressLine2},{' '}
+                          {COLLEGE_INFO.location.district}
+                        </span>
+                      </li>
+                      <li className="flex items-start gap-2">
+                        <BookOpen className="mt-0.5 h-4 w-4 shrink-0 text-[#2E7D50]" aria-hidden="true" />
+                        <span>Undergraduate &amp; Postgraduate Degree Programmes</span>
+                      </li>
+                    </ul>
+
+                    <Link to="/about" className="btn-primary w-full sm:w-auto self-start">
+                      <span>Institutional History &amp; Vision</span>
+                      <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                    </Link>
+                  </div>
+                </div>
               </div>
             </div>
-          </div>
-        </div>
-      </section>
+          </section>
 
-      {/* 4. Academic Programs */}
-      <HomeAcademicsSection />
+          {/* 4. Academic Programs */}
+          <HomeAcademicsSection />
 
-      {/* 5. Why Choose Sharaf College */}
-      <section className="border-y border-surface-border bg-[#E8F5E9] section-padding">
-        <div className="container-page">
-          <SectionTitle
-            eyebrow="Why Choose Sharaf College"
-            title="Focused Academics in a Supportive Environment"
-            description="Designed to support academic progress, laboratory readiness, and personal growth in Kasaragod district."
-            align="center"
-          />
+          {/* 5. Why Choose Sharaf College */}
+          <section className="border-y border-surface-border bg-[#E8F5E9] section-padding">
+            <div className="container-page">
+              <SectionTitle
+                eyebrow="Why Choose Sharaf College"
+                title="Focused Academics in a Supportive Environment"
+                description="Designed to support academic progress, laboratory readiness, and personal growth in Kasaragod district."
+                align="center"
+              />
 
-          <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {WHY_CHOOSE_ITEMS.map((item) => {
-              const Icon = item.icon;
-              return (
-                <div
-                  key={item.title}
-                  className="rounded-card border border-surface-border bg-white p-6 shadow-soft"
-                >
-                  <div className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-[#E8F5E9] text-[#2E7D50]">
-                    <Icon className="h-5 w-5" aria-hidden="true" />
-                  </div>
-                  <h3 className="mt-4 font-heading text-base font-bold text-[#174B35]">
-                    {item.title}
-                  </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-ink-muted">
-                    {item.description}
-                  </p>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
+              <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+                {WHY_CHOOSE_ITEMS.map((item) => {
+                  const Icon = item.icon;
+                  return (
+                    <div
+                      key={item.title}
+                      className="rounded-card border border-surface-border bg-white p-6 shadow-soft"
+                    >
+                      <div className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-[#E8F5E9] text-[#2E7D50]">
+                        <Icon className="h-5 w-5" aria-hidden="true" />
+                      </div>
+                      <h3 className="mt-4 font-heading text-base font-bold text-[#174B35]">
+                        {item.title}
+                      </h3>
+                      <p className="mt-2 text-sm leading-relaxed text-ink-muted">
+                        {item.description}
+                      </p>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          </section>
 
-      {/* 6. Campus Facilities */}
-      <section className="bg-white section-padding">
-        <div className="container-page">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-            <SectionTitle
-              eyebrow="Campus Facilities"
-              title="Infrastructure for Practical & Scholarly Learning"
-              description="Libraries, science and computer laboratories, seminar halls, and open grounds supporting everyday campus life."
-            />
-            <Link to="/facilities" className="btn-secondary shrink-0 self-start sm:self-auto">
-              <span>All Facilities</span>
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
-          </div>
+          {/* 6. Campus Facilities */}
+          <section className="bg-white section-padding">
+            <div className="container-page">
+              <SectionTitle
+                eyebrow="Campus Facilities"
+                title="Infrastructure for Practical & Scholarly Learning"
+                description="Libraries, science and computer laboratories, seminar halls, and open grounds supporting everyday campus life."
+                align="center"
+              />
 
           <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
-            {featuredFacilities.map((facility) => (
-              <FacilityCard key={facility.id} facility={facility} compact />
+            {visibleFacilities.map((facility, idx) => (
+              <motion.div
+                key={facility.id}
+                initial={
+                  idx >= 3 && !prefersReducedMotion ? { opacity: 0, y: 14 } : false
+                }
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.35, delay: (idx % 3) * 0.06 }}
+                className="flex h-full"
+              >
+                <FacilityCard facility={facility} compact />
+              </motion.div>
             ))}
           </div>
+
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+            {hasMoreFacilities && (
+              <button
+                type="button"
+                onClick={() =>
+                  setVisibleFacilitiesCount((prev) => Math.min(prev + 3, FACILITIES.length))
+                }
+                className="btn-secondary"
+              >
+                <span>Check More</span>
+                <ChevronDown className="h-4 w-4" aria-hidden="true" />
+              </button>
+            )}
+            {visibleFacilitiesCount > 3 && (
+              <button
+                type="button"
+                onClick={() => setVisibleFacilitiesCount(3)}
+                className="btn-secondary"
+              >
+                <span>Show Less</span>
+                <ChevronUp className="h-4 w-4" aria-hidden="true" />
+              </button>
+            )}
+          </div>
         </div>
       </section>
 
-      {/* 7. Campus Life Gallery */}
-      <HomeGallerySection />
+          {/* 7. Campus Life Gallery */}
+          <HomeGallerySection />
 
-      {/* 8. Student Achievements */}
-      <section className="bg-white py-12 sm:py-14">
-        <div className="container-page">
-          {/* Student Achievements — Honest verified/placeholder section without fabricated claims */}
-          <div className="rounded-panel border border-surface-border bg-[#F6F9F6] p-6 sm:p-8">
-            <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-center">
-              <div className="lg:col-span-8">
-                <div className="inline-flex items-center gap-2 rounded-full bg-[#E8F5E9] px-3 py-1 text-xs font-semibold text-[#174B35]">
-                  <FlaskConical className="h-3.5 w-3.5 text-[#2E7D50]" aria-hidden="true" />
-                  <span>Student Achievements &amp; Co-Curricular Growth</span>
+          {/* 8. Student Achievements */}
+          <section className="bg-white py-12 sm:py-14">
+            <div className="container-page">
+              {/* Student Achievements — Honest verified/placeholder section without fabricated claims */}
+              <div className="rounded-panel border border-surface-border bg-[#F6F9F6] p-6 sm:p-8">
+                <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-center">
+                  <div className="lg:col-span-8">
+                    <div className="inline-flex items-center gap-2 rounded-full bg-[#E8F5E9] px-3 py-1 text-xs font-semibold text-[#174B35]">
+                      <FlaskConical className="h-3.5 w-3.5 text-[#2E7D50]" aria-hidden="true" />
+                      <span>Student Achievements &amp; Co-Curricular Growth</span>
+                    </div>
+                    <h3 className="mt-3 font-heading text-xl sm:text-2xl font-bold text-[#174B35]">
+                      Celebrating Academic Progress &amp; Campus Participation
+                    </h3>
+                    <p className="mt-2 text-sm leading-relaxed text-ink-muted">
+                      Sharaf Arts &amp; Science College encourages student participation in Kannur
+                      University examinations, science seminars, arts festivals, and inter-collegiate
+                      sports. Verified university rank lists, student awards, and alumni milestones
+                      will be published here directly by the College Office.
+                    </p>
+                  </div>
+                  <div className="lg:col-span-4 flex lg:justify-end">
+                    <Link to="/contact" className="btn-secondary">
+                      <span>Contact Academic Office</span>
+                      <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                    </Link>
+                  </div>
                 </div>
-                <h3 className="mt-3 font-heading text-xl sm:text-2xl font-bold text-[#174B35]">
-                  Celebrating Academic Progress &amp; Campus Participation
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-ink-muted">
-                  Sharaf Arts &amp; Science College encourages student participation in Kannur
-                  University examinations, science seminars, arts festivals, and inter-collegiate
-                  sports. Verified university rank lists, student awards, and alumni milestones
-                  will be published here directly by the College Office.
-                </p>
-              </div>
-              <div className="lg:col-span-4 flex lg:justify-end">
-                <Link to="/contact" className="btn-secondary">
-                  <span>Contact Academic Office</span>
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </Link>
               </div>
             </div>
-          </div>
-        </div>
-      </section>
+          </section>
 
-      {/* 9. Admission Call to Action */}
-      <section className="border-t border-surface-border bg-white py-14 sm:py-16">
-        <div className="container-page">
-          <div className="rounded-panel border border-surface-border bg-[#F6F9F6] p-6 sm:p-10 flex flex-col lg:flex-row lg:items-center justify-between gap-8 shadow-soft">
-            <div className="max-w-2xl">
-              <span className="inline-block rounded-full bg-[#E8F5E9] px-3 py-1 text-xs font-semibold uppercase tracking-wider text-[#174B35]">
-                Admissions &amp; Enquiries
-              </span>
-              <h2 className="mt-3 font-heading text-2xl sm:text-3xl font-bold text-[#174B35]">
-                Begin Your Degree Journey at Sharaf College, Padanna
-              </h2>
-              <p className="mt-3 text-sm sm:text-base text-ink-muted">
-                Review course eligibility, Kannur University CAP guidelines, required documents, or
-                submit an admission enquiry to our office.
-              </p>
+          {/* 8B. Frequently Asked Questions (Homepage Only) */}
+          <HomeFaqSection />
+
+          {/* 9. Admission Call to Action */}
+          <section className="border-t border-surface-border bg-white py-14 sm:py-16">
+            <div className="container-page">
+              <div className="rounded-panel border border-surface-border bg-[#F6F9F6] p-6 sm:p-10 flex flex-col lg:flex-row lg:items-center justify-between gap-8 shadow-soft">
+                <div className="max-w-2xl">
+                  <span className="inline-block rounded-full bg-[#E8F5E9] px-3 py-1 text-xs font-semibold uppercase tracking-wider text-[#174B35]">
+                    Admissions &amp; Enquiries
+                  </span>
+                  <h2 className="mt-3 font-heading text-2xl sm:text-3xl font-bold text-[#174B35]">
+                    Begin Your Degree Journey at Sharaf College, Padanna
+                  </h2>
+                  <p className="mt-3 text-sm sm:text-base text-ink-muted">
+                    Review course eligibility, Kannur University CAP guidelines, required documents, or
+                    submit an admission enquiry to our office.
+                  </p>
+                </div>
+                <div className="flex flex-wrap items-center gap-3.5 shrink-0">
+                  <Link
+                    to="/academics"
+                    className="btn-primary px-6 py-3.5"
+                  >
+                    <span>Explore Programs</span>
+                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  </Link>
+                  <Link
+                    to="/contact"
+                    className="btn-secondary px-6 py-3.5"
+                  >
+                    <span>Contact Us</span>
+                  </Link>
+                </div>
+              </div>
             </div>
-            <div className="flex flex-wrap items-center gap-3.5 shrink-0">
-              <Link
-                to="/academics"
-                className="btn-primary px-6 py-3.5"
-              >
-                <span>Explore Programs</span>
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </Link>
-              <Link
-                to="/contact"
-                className="btn-secondary px-6 py-3.5"
-              >
-                <span>Contact Us</span>
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
+          </section>
         </div>
       </div>
     </>

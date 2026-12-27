@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { Menu, X, GraduationCap } from 'lucide-react';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { COLLEGE_INFO } from '../data/collegeInfo';
 import logoSvg from '../assets/logo/sharaf-logo.svg';
 
@@ -9,7 +9,6 @@ export const NAV_ITEMS = [
   { label: 'Home', to: '/' },
   { label: 'About Us', to: '/about' },
   { label: 'Academics', to: '/academics' },
-  { label: 'Facilities', to: '/facilities' },
   { label: 'Gallery', to: '/gallery' },
   { label: 'Contact', to: '/contact' },
 ];
@@ -17,6 +16,7 @@ export const NAV_ITEMS = [
 export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const { pathname } = useLocation();
+  const prefersReducedMotion = useReducedMotion();
 
   useEffect(() => {
     setMobileOpen(false);
@@ -58,20 +58,36 @@ export default function Navbar() {
               to={item.to}
               end={item.to === '/'}
               className={({ isActive }) =>
-                `rounded-lg px-3 py-2 text-sm font-medium transition-colors ${isActive
-                    ? 'bg-primary-light text-primary-dark font-semibold'
-                    : 'text-ink hover:bg-surface-bg hover:text-primary'
+                `relative rounded-lg px-3 py-2 text-sm font-medium transition-colors ${isActive
+                    ? 'bg-primary-light/70 text-primary-dark font-semibold'
+                    : 'text-ink hover:bg-surface-bg hover:text-primary after:absolute after:inset-x-3 after:bottom-1 after:h-0.5 after:origin-left after:scale-x-0 after:rounded-full after:bg-primary/60 after:transition-transform after:duration-200 hover:after:scale-x-100'
                 }`
               }
             >
-              {item.label}
+              {({ isActive }) => (
+                <>
+                  <span>{item.label}</span>
+                  {isActive && (
+                    <motion.span
+                      layoutId="navbar-active-underline"
+                      transition={
+                        prefersReducedMotion
+                          ? { duration: 0 }
+                          : { type: 'spring', stiffness: 420, damping: 32 }
+                      }
+                      className="absolute inset-x-3 bottom-1 h-0.5 rounded-full bg-primary"
+                      aria-hidden="true"
+                    />
+                  )}
+                </>
+              )}
             </NavLink>
           ))}
         </div>
 
         <div className="flex items-center gap-2.5 shrink-0">
           <Link
-            to="/contact"
+            to="/enquiry"
             className="hidden sm:inline-flex items-center gap-1.5 rounded-xl bg-primary px-4 py-2.5 text-xs sm:text-sm font-semibold text-white shadow-sm transition-colors hover:bg-primary-dark"
           >
             <GraduationCap className="h-4 w-4" aria-hidden="true" />
@@ -106,6 +122,7 @@ export default function Navbar() {
                   key={item.to}
                   to={item.to}
                   end={item.to === '/'}
+                  onClick={() => setMobileOpen(false)}
                   className={({ isActive }) =>
                     `block rounded-xl px-4 py-3 text-sm font-medium transition-colors ${isActive
                         ? 'bg-primary-light text-primary-dark font-semibold'
@@ -118,7 +135,8 @@ export default function Navbar() {
               ))}
               <div className="pt-2">
                 <Link
-                  to="/contact"
+                  to="/enquiry"
+                  onClick={() => setMobileOpen(false)}
                   className="btn-primary w-full justify-center"
                 >
                   <GraduationCap className="h-4 w-4" aria-hidden="true" />
