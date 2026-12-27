@@ -148,7 +148,7 @@ export default function Navbar() {
                 duration: prefersReducedMotion ? 0 : 0.28,
                 ease: [0.22, 1, 0.36, 1],
               }}
-              className="fixed top-[72px] right-3 sm:right-4 flex max-h-[55vh] w-[min(80vw,300px)] flex-col overflow-hidden rounded-2xl border border-white/80 bg-white/80 backdrop-blur-xl ring-1 ring-[#D5EBDD]/80 shadow-[0_18px_45px_-12px_rgba(23,75,53,0.24)]"
+              className="fixed inset-x-0 top-16 flex max-h-[55vh] w-full flex-col overflow-hidden rounded-b-2xl border-b border-white/80 bg-white/80 backdrop-blur-xl ring-1 ring-[#D5EBDD]/80 shadow-[0_18px_45px_-12px_rgba(23,75,53,0.24)]"
             >
               <div className="flex items-center justify-between border-b border-[#E4EBE5]/70 px-4 py-2.5">
                 <span className="font-heading text-xs font-semibold uppercase tracking-[0.14em] text-[#2E7D50]">
