@@ -80,7 +80,7 @@ export default function HomeAcademicsSection() {
             >
               <Link
                 to={`/courses/${program.slug}`}
-                className="relative block aspect-[16/9] w-full overflow-hidden bg-[#F6F9F6]"
+                className="block aspect-[16/9] w-full overflow-hidden bg-[#F6F9F6]"
                 tabIndex={-1}
                 aria-hidden="true"
               >
@@ -92,13 +92,13 @@ export default function HomeAcademicsSection() {
                   height={900}
                   className="h-full w-full object-cover object-[50%_20%] transition-transform duration-500 group-hover:scale-105"
                 />
-                <span className="absolute top-3 left-3 rounded-lg bg-[#174B35]/90 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-white backdrop-blur-sm">
-                  {program.level === 'PG' ? 'Postgraduate' : 'Undergraduate'}
-                </span>
               </Link>
 
               <div className="flex flex-1 flex-col p-6">
-                <div className="mb-3">
+                <div className="mb-3 flex flex-wrap items-center gap-2">
+                  <span className="inline-block rounded-full bg-[#174B35] px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wider text-white">
+                    {program.level}
+                  </span>
                   <span className="inline-block rounded-full bg-[#E8F5E9] px-3 py-1 text-xs font-medium text-[#174B35]">
                     {program.department}
                   </span>

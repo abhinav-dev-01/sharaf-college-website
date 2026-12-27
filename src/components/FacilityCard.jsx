@@ -3,7 +3,7 @@ import { CheckCircle2 } from 'lucide-react';
 export default function FacilityCard({ facility, compact = false }) {
   return (
     <article className="academic-card flex flex-col overflow-hidden">
-      <div className="relative aspect-[16/10] w-full overflow-hidden bg-primary-light">
+      <div className="aspect-[16/10] w-full overflow-hidden bg-primary-light">
         <img
           src={facility.image}
           alt={facility.imageAlt}
@@ -12,12 +12,12 @@ export default function FacilityCard({ facility, compact = false }) {
           height={400}
           className="h-full w-full object-cover transition-transform duration-500 hover:scale-105"
         />
-        <span className="absolute top-3 left-3 rounded-lg bg-white/95 px-2.5 py-1 text-xs font-semibold text-primary-dark shadow-sm">
-          {facility.category}
-        </span>
       </div>
 
       <div className="flex flex-1 flex-col p-5 sm:p-6">
+        <span className="mb-2 inline-block self-start rounded-full bg-primary-light px-2.5 py-0.5 text-[11px] font-semibold text-primary-dark">
+          {facility.category}
+        </span>
         <h3 className="font-heading text-lg font-bold text-primary-dark">{facility.title}</h3>
         <p className="mt-2 text-sm leading-relaxed text-ink-muted">{facility.shortDescription}</p>
 

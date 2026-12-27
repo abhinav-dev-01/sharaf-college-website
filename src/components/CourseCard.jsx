@@ -4,7 +4,7 @@ import { ArrowRight, Clock, BookOpen } from 'lucide-react';
 export default function CourseCard({ course }) {
   return (
     <article className="academic-card flex flex-col overflow-hidden">
-      <div className="relative aspect-[16/9] w-full overflow-hidden bg-primary-light">
+      <div className="aspect-[16/9] w-full overflow-hidden bg-primary-light">
         <img
           src={course.image}
           alt={course.imageAlt}
@@ -13,15 +13,17 @@ export default function CourseCard({ course }) {
           height={900}
           className="h-full w-full object-cover object-[50%_20%] transition-transform duration-500 hover:scale-105"
         />
-        <span className="absolute top-3 left-3 rounded-lg bg-primary/90 px-2.5 py-1 text-xs font-semibold text-white backdrop-blur-sm">
-          {course.level === 'PG' ? 'Postgraduate' : 'Undergraduate'}
-        </span>
       </div>
 
       <div className="flex flex-1 flex-col p-5 sm:p-6">
-        <div className="flex items-center gap-2 text-xs font-medium text-primary">
-          <BookOpen className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-          <span>{course.stream}</span>
+        <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-medium text-primary">
+          <span className="inline-flex items-center gap-1.5">
+            <BookOpen className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+            <span>{course.stream}</span>
+          </span>
+          <span className="rounded-full bg-primary-light px-2.5 py-0.5 text-[11px] font-semibold text-primary-dark">
+            {course.level === 'PG' ? 'Postgraduate' : 'Undergraduate'}
+          </span>
         </div>
 
         <h3 className="mt-2 font-heading text-lg font-bold text-primary-dark leading-snug">

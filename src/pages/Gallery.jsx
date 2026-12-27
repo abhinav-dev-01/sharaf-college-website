@@ -240,9 +240,8 @@ export default function Gallery() {
                     height={900}
                     className="h-full w-full object-cover object-[50%_38%] transition-transform duration-500 group-hover:scale-105"
                   />
-                  <span className="absolute right-4 bottom-4 inline-flex items-center gap-1.5 rounded-xl bg-[#174B35]/90 px-3 py-2 text-xs font-semibold text-white backdrop-blur-sm">
-                    <ZoomIn className="h-3.5 w-3.5" aria-hidden="true" />
-                    <span>View Photo</span>
+                  <span className="absolute right-3 bottom-3 inline-flex h-9 w-9 items-center justify-center rounded-xl bg-[#174B35]/85 text-white opacity-90 transition-opacity group-hover:opacity-100 backdrop-blur-sm">
+                    <ZoomIn className="h-4 w-4" aria-hidden="true" />
                   </span>
                 </button>
 
@@ -407,7 +406,7 @@ export default function Gallery() {
                 className="group flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-[#E4EBE5] bg-white shadow-soft transition-all duration-300 hover:-translate-y-0.5 hover:shadow-card"
               >
                 <div>
-                  <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#E8F5E9]">
+                  <div className="aspect-[16/9] w-full overflow-hidden bg-[#E8F5E9]">
                     <img
                       src={achiever.image}
                       alt={achiever.imageAlt}
@@ -416,13 +415,13 @@ export default function Gallery() {
                       height={360}
                       className="h-full w-full object-cover object-[50%_20%] transition-transform duration-500 group-hover:scale-105"
                     />
-                    <span className="absolute top-3 left-3 inline-flex items-center gap-1.5 rounded-full bg-[#174B35]/90 px-3 py-1 text-[11px] font-semibold text-white backdrop-blur-sm">
-                      <GraduationCap className="h-3.5 w-3.5 text-[#D5EBDD]" aria-hidden="true" />
-                      <span>{achiever.badge}</span>
-                    </span>
                   </div>
 
                   <div className="p-5 sm:p-6 pb-0">
+                    <span className="mb-2.5 inline-flex items-center gap-1.5 rounded-full bg-[#E8F5E9] px-2.5 py-0.5 text-[11px] font-semibold text-[#174B35]">
+                      <GraduationCap className="h-3.5 w-3.5 text-[#2E7D50]" aria-hidden="true" />
+                      <span>{achiever.badge}</span>
+                    </span>
                     <p className="text-xs font-semibold uppercase tracking-wider text-[#2E7D50]">
                       {achiever.programme}
                     </p>
