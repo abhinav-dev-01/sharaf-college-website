@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import {
   ArrowRight,
+  Award,
   BookOpen,
   Building2,
   CheckCircle2,
@@ -44,7 +45,7 @@ const WHY_CHOOSE_ITEMS = [
     icon: Users,
     title: 'Student-Centred Mentorship',
     description:
-      'Supportive faculty guidance dedicated to empowering learners from Padanna and Kasaragod.',
+      'Supportive faculty guidance dedicated to empowering learners from Padne and Kasaragod.',
   },
   {
     icon: Building2,
@@ -53,6 +54,8 @@ const WHY_CHOOSE_ITEMS = [
       'Green, accessible campus at Kolangattumala, Kaithakkadu P.O., near Cheruvathur.',
   },
 ];
+
+const RECOGNITION_ICONS = [Award, ShieldCheck, GraduationCap, CheckCircle2];
 
 export default function Home() {
   const [visibleFacilitiesCount, setVisibleFacilitiesCount] = useState(3);
@@ -80,7 +83,7 @@ export default function Home() {
         <section className="sticky top-16 lg:top-[72px] z-0 flex min-h-[380px] sm:min-h-[460px] lg:min-h-[520px] items-center overflow-hidden bg-[#174B35] text-white">
           <motion.img
             src="/images/college.jpeg"
-            alt="Sharaf Arts & Science College campus building and courtyard in Padanna, Kasaragod"
+            alt="Sharaf Arts & Science College campus building and courtyard in Padne, Kasaragod"
             width={1600}
             height={900}
             fetchpriority="high"
@@ -103,7 +106,7 @@ export default function Home() {
                 ? undefined
                 : { y: heroContentY, opacity: heroContentOpacity }
             }
-            className="container-page relative z-10 w-full py-12 sm:py-16 lg:py-20 will-change-transform"
+            className="container-page relative z-10 w-full py-9 sm:py-14 lg:py-16 will-change-transform"
           >
             <motion.div
               initial={{ opacity: 0, y: 16 }}
@@ -128,7 +131,7 @@ export default function Home() {
 
               <div className="mt-7 sm:mt-8 flex flex-wrap items-center gap-3 sm:gap-3.5">
                 <Link
-                  to="/academics"
+                  to="/courses"
                   className="inline-flex items-center gap-2 rounded-xl bg-white px-5 py-3 sm:px-6 sm:py-3.5 text-sm font-semibold text-[#174B35] shadow-md transition-colors hover:bg-[#E8F5E9]"
                 >
                   <span>Explore Courses</span>
@@ -141,6 +144,35 @@ export default function Home() {
                   <span>Contact Us</span>
                 </Link>
               </div>
+            </motion.div>
+
+            {/* Compact Recognition & Accreditation Strip */}
+            <motion.div
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.45, delay: 0.1 }}
+              aria-label="Accreditations and Recognition"
+              className="mt-7 sm:mt-9 border-t border-white/20 pt-4 sm:pt-5"
+            >
+              <ul className="grid grid-cols-2 gap-x-3 gap-y-2.5 sm:gap-x-6 lg:flex lg:flex-nowrap lg:items-center lg:justify-between lg:gap-4">
+                {COLLEGE_INFO.accreditations.map((label, index) => {
+                  const Icon = RECOGNITION_ICONS[index] || CheckCircle2;
+                  return (
+                    <li
+                      key={label}
+                      className={`flex items-center gap-2 min-w-0 text-[11px] sm:text-xs lg:text-[13px] font-medium text-[#E8F5E9]/95 leading-snug ${
+                        index > 0 ? 'lg:border-l lg:border-white/20 lg:pl-6' : ''
+                      }`}
+                    >
+                      <Icon
+                        className="h-3.5 w-3.5 sm:h-4 sm:w-4 shrink-0 text-[#D5EBDD]"
+                        aria-hidden="true"
+                      />
+                      <span className="break-words">{label}</span>
+                    </li>
+                  );
+                })}
+              </ul>
             </motion.div>
           </motion.div>
         </section>
@@ -163,7 +195,7 @@ export default function Home() {
                       About the Institution
                     </span>
                     <h2 className="mt-3 font-heading text-2xl font-bold text-[#174B35]">
-                      Serving Padanna &amp; Kasaragod Since 2003
+                      Serving Padne &amp; Kasaragod Since 2003
                     </h2>
                     <p className="mt-3 text-sm sm:text-base leading-relaxed text-ink-muted">
                       {COLLEGE_INFO.management.description}
@@ -304,7 +336,7 @@ export default function Home() {
                     Admissions &amp; Enquiries
                   </span>
                   <h2 className="mt-3 font-heading text-2xl sm:text-3xl font-bold text-[#174B35]">
-                    Begin Your Degree Journey at Sharaf College, Padanna
+                    Begin Your Degree Journey at Sharaf College, Padne
                   </h2>
                   <p className="mt-3 text-sm sm:text-base text-ink-muted">
                     Review course eligibility, Kannur University CAP guidelines, required documents, or
@@ -313,10 +345,10 @@ export default function Home() {
                 </div>
                 <div className="flex flex-wrap items-center gap-3.5 shrink-0">
                   <Link
-                    to="/academics"
+                    to="/courses"
                     className="btn-primary px-6 py-3.5"
                   >
-                    <span>Explore Programs</span>
+                    <span>Explore Courses</span>
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />
                   </Link>
                   <Link

@@ -45,7 +45,42 @@ const LISTING_LEVEL_TABS = [
   { id: 'pg', label: 'PG Programs' },
 ];
 
-export default function Academics() {
+const normalizeSearchText = (value) =>
+  String(value || '')
+    .toLowerCase()
+    .replace(/[^a-z0-9\s]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+
+const matchesSearch = (program, rawQuery) => {
+  const query = normalizeSearchText(rawQuery);
+  if (!query) return true;
+
+  const haystack = normalizeSearchText(
+    [
+      program.name,
+      program.shortName,
+      program.programKey,
+      program.department,
+      program.stream,
+      program.level,
+      program.level === 'PG' ? 'postgraduate' : 'undergraduate',
+      program.summary,
+    ].join(' ')
+  );
+
+  return haystack.includes(query);
+};
+
+const matchesTypeFilter = (program, types) =>
+  types.length === 0 ||
+  types.some(
+    (t) =>
+      (t === 'UG Programs' && program.level === 'UG') ||
+      (t === 'PG Programs' && program.level === 'PG')
+  );
+
+export default function Courses() {
   const [activeNav, setActiveNav] = useState('all');
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedTypes, setSelectedTypes] = useState([]);
@@ -55,9 +90,19 @@ export default function Academics() {
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
 
   const breadcrumbs = [
-    { name: 'Academics', path: '/academics' },
+    { name: 'Courses', path: '/courses' },
     { name: 'Programs and Degrees' },
   ];
+
+  const syncNavWithTypes = (types) => {
+    if (types.length === 1 && types[0] === 'UG Programs') {
+      setActiveNav('ug');
+    } else if (types.length === 1 && types[0] === 'PG Programs') {
+      setActiveNav('pg');
+    } else {
+      setActiveNav('all');
+    }
+  };
 
   const toggleFilter = (value, list, setter) => {
     setter(list.includes(value) ? list.filter((item) => item !== value) : [...list, value]);
@@ -68,13 +113,7 @@ export default function Academics() {
       ? selectedTypes.filter((item) => item !== value)
       : [...selectedTypes, value];
     setSelectedTypes(next);
-    if (next.length === 1 && next[0] === 'UG Programs') {
-      setActiveNav('ug');
-    } else if (next.length === 1 && next[0] === 'PG Programs') {
-      setActiveNav('pg');
-    } else {
-      setActiveNav('all');
-    }
+    syncNavWithTypes(next);
   };
 
   const applyLevelTab = (levelId) => {
@@ -104,28 +143,56 @@ export default function Academics() {
 
   const filteredPrograms = useMemo(() => {
     return ACADEMIC_PROGRAMS.filter((program) => {
-      const matchesSearch =
-        !searchQuery.trim() ||
-        program.name.toLowerCase().includes(searchQuery.trim().toLowerCase());
-
-      const matchesType =
-        selectedTypes.length === 0 ||
-        selectedTypes.some(
-          (t) =>
-            (t === 'UG Programs' && program.level === 'UG') ||
-            (t === 'PG Programs' && program.level === 'PG')
-        );
-
-      const matchesDepartment =
-        selectedDepartments.length === 0 ||
-        selectedDepartments.includes(program.department);
-
-      const matchesProgram =
-        selectedPrograms.length === 0 ||
-        selectedPrograms.includes(program.programKey);
-
-      return matchesSearch && matchesType && matchesDepartment && matchesProgram;
+      return (
+        matchesSearch(program, searchQuery) &&
+        matchesTypeFilter(program, selectedTypes) &&
+        (selectedDepartments.length === 0 ||
+          selectedDepartments.includes(program.department)) &&
+        (selectedPrograms.length === 0 ||
+          selectedPrograms.includes(program.programKey))
+      );
     });
+  }, [searchQuery, selectedTypes, selectedDepartments, selectedPrograms]);
+
+  const facetCounts = useMemo(() => {
+    const typeCounts = {};
+    PROGRAM_TYPE_FILTERS.forEach((type) => {
+      typeCounts[type] = ACADEMIC_PROGRAMS.filter(
+        (program) =>
+          matchesSearch(program, searchQuery) &&
+          matchesTypeFilter(program, [type]) &&
+          (selectedDepartments.length === 0 ||
+            selectedDepartments.includes(program.department)) &&
+          (selectedPrograms.length === 0 ||
+            selectedPrograms.includes(program.programKey))
+      ).length;
+    });
+
+    const departmentCounts = {};
+    DEPARTMENT_FILTERS.forEach((dept) => {
+      departmentCounts[dept] = ACADEMIC_PROGRAMS.filter(
+        (program) =>
+          matchesSearch(program, searchQuery) &&
+          matchesTypeFilter(program, selectedTypes) &&
+          program.department === dept &&
+          (selectedPrograms.length === 0 ||
+            selectedPrograms.includes(program.programKey))
+      ).length;
+    });
+
+    const programCounts = {};
+    PROGRAM_FILTERS.forEach((prog) => {
+      programCounts[prog] = ACADEMIC_PROGRAMS.filter(
+        (program) =>
+          matchesSearch(program, searchQuery) &&
+          matchesTypeFilter(program, selectedTypes) &&
+          (selectedDepartments.length === 0 ||
+            selectedDepartments.includes(program.department)) &&
+          program.programKey === prog
+      ).length;
+    });
+
+    return { typeCounts, departmentCounts, programCounts };
   }, [searchQuery, selectedTypes, selectedDepartments, selectedPrograms]);
 
   const handleHorizontalNavClick = (id) => {
@@ -150,7 +217,9 @@ export default function Academics() {
 
     if (id === 'departments') {
       setMobileFiltersOpen(true);
-      document.getElementById('department-filters')?.scrollIntoView({ behavior: 'smooth' });
+      window.setTimeout(() => {
+        document.getElementById('department-filters')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }, 60);
       return;
     }
 
@@ -162,14 +231,14 @@ export default function Academics() {
   return (
     <>
       <SEO
-        title={PAGE_SEO.academics.title}
-        description={PAGE_SEO.academics.description}
-        path={PAGE_SEO.academics.path}
-        keywords={PAGE_SEO.academics.keywords}
+        title={PAGE_SEO.courses.title}
+        description={PAGE_SEO.courses.description}
+        path={PAGE_SEO.courses.path}
+        keywords={PAGE_SEO.courses.keywords}
         structuredData={[
           buildBreadcrumbSchema([
-            { name: 'Academics', path: '/academics' },
-            { name: 'Programs and Degrees', path: '/academics' },
+            { name: 'Courses', path: '/courses' },
+            { name: 'Programs and Degrees', path: '/courses' },
           ]),
         ]}
       />
@@ -194,7 +263,7 @@ export default function Academics() {
         <div className="container-page relative z-10 py-12 sm:py-14 lg:py-16">
           <div className="max-w-2xl">
             <h1 className="font-heading text-3xl sm:text-4xl lg:text-[42px] font-bold tracking-tight text-white leading-tight">
-              Academic Programs
+              Courses &amp; Programs
             </h1>
             <p className="mt-3 text-sm sm:text-base lg:text-lg leading-relaxed text-[#E8F5E9]">
               Explore our four undergraduate and one postgraduate academic programs affiliated with
@@ -218,11 +287,10 @@ export default function Academics() {
                   key={item.id}
                   type="button"
                   onClick={() => handleHorizontalNavClick(item.id)}
-                  className={`shrink-0 whitespace-nowrap rounded-xl px-4 py-2 text-xs sm:text-sm font-semibold transition-colors ${
-                    isActive
-                      ? 'bg-[#2E7D50] text-white shadow-sm'
-                      : 'text-[#E8F5E9]/90 hover:bg-white/10 hover:text-white'
-                  }`}
+                  className={`shrink-0 whitespace-nowrap rounded-xl px-4 py-2 text-xs sm:text-sm font-semibold transition-colors ${isActive
+                    ? 'bg-[#2E7D50] text-white shadow-sm'
+                    : 'text-[#E8F5E9]/90 hover:bg-white/10 hover:text-white'
+                    }`}
                 >
                   {item.label}
                 </button>
@@ -253,9 +321,8 @@ export default function Academics() {
                 )}
               </span>
               <ChevronDown
-                className={`h-4 w-4 transition-transform ${
-                  mobileFiltersOpen ? 'rotate-180' : ''
-                }`}
+                className={`h-4 w-4 transition-transform ${mobileFiltersOpen ? 'rotate-180' : ''
+                  }`}
                 aria-hidden="true"
               />
             </button>
@@ -265,9 +332,8 @@ export default function Academics() {
             {/* LEFT SIDEBAR – Program Search & Filters */}
             <aside
               aria-label="Program Search and Filters"
-              className={`${
-                mobileFiltersOpen ? 'block' : 'hidden'
-              } lg:block rounded-2xl border border-[#E4EBE5] bg-[#F6F9F6] p-5 sm:p-6`}
+              className={`${mobileFiltersOpen ? 'block' : 'hidden'
+                } lg:block rounded-2xl border border-[#E4EBE5] bg-[#F6F9F6] p-5 sm:p-6`}
             >
               <div className="flex items-center justify-between border-b border-[#E4EBE5] pb-3.5">
                 <h2 className="font-heading text-base font-bold text-[#174B35]">
@@ -300,12 +366,22 @@ export default function Academics() {
                   />
                   <input
                     id="program-search"
-                    type="search"
+                    type="text"
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                     placeholder="Find your program"
-                    className="w-full rounded-xl border border-[#E4EBE5] bg-white py-2.5 pl-9 pr-3 text-sm text-[#202A26] placeholder:text-[#68756D] focus:border-[#2E7D50] focus:outline-none"
+                    className="w-full rounded-xl border border-[#E4EBE5] bg-white py-2.5 pl-9 pr-8 text-sm text-[#202A26] placeholder:text-[#68756D] focus:border-[#2E7D50] focus:outline-none"
                   />
+                  {searchQuery && (
+                    <button
+                      type="button"
+                      onClick={() => setSearchQuery('')}
+                      aria-label="Clear search query"
+                      className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-md p-0.5 text-[#68756D] hover:bg-[#E8F5E9] hover:text-[#174B35]"
+                    >
+                      <X className="h-3.5 w-3.5" aria-hidden="true" />
+                    </button>
+                  )}
                 </div>
               </div>
 
@@ -315,20 +391,31 @@ export default function Academics() {
                   By Program Type
                 </h3>
                 <div className="mt-3 space-y-2.5">
-                  {PROGRAM_TYPE_FILTERS.map((type) => (
-                    <label
-                      key={type}
-                      className="flex cursor-pointer items-center gap-2.5 text-sm text-[#202A26]"
-                    >
-                      <input
-                        type="checkbox"
-                        checked={selectedTypes.includes(type)}
-                        onChange={() => toggleTypeFilter(type)}
-                        className="h-4 w-4 rounded border-[#E4EBE5] text-[#2E7D50] accent-[#2E7D50]"
-                      />
-                      <span>{type}</span>
-                    </label>
-                  ))}
+                  {PROGRAM_TYPE_FILTERS.map((type) => {
+                    const count = facetCounts.typeCounts[type] ?? 0;
+                    const isChecked = selectedTypes.includes(type);
+                    return (
+                      <label
+                        key={type}
+                        className="flex cursor-pointer items-center justify-between gap-2 text-sm text-[#202A26]"
+                      >
+                        <span className="flex items-center gap-2.5">
+                          <input
+                            type="checkbox"
+                            checked={isChecked}
+                            onChange={() => toggleTypeFilter(type)}
+                            className="h-4 w-4 rounded border-[#E4EBE5] text-[#2E7D50] accent-[#2E7D50]"
+                          />
+                          <span className={count === 0 && !isChecked ? 'text-[#68756D]/70' : ''}>
+                            {type}
+                          </span>
+                        </span>
+                        <span className="text-xs font-medium text-[#68756D] tabular-nums">
+                          ({count})
+                        </span>
+                      </label>
+                    );
+                  })}
                 </div>
               </div>
 
@@ -341,26 +428,37 @@ export default function Academics() {
                   By Department
                 </h3>
                 <div className="mt-3 space-y-2.5">
-                  {DEPARTMENT_FILTERS.map((dept) => (
-                    <label
-                      key={dept}
-                      className="flex cursor-pointer items-center gap-2.5 text-sm text-[#202A26]"
-                    >
-                      <input
-                        type="checkbox"
-                        checked={selectedDepartments.includes(dept)}
-                        onChange={() =>
-                          toggleFilter(
-                            dept,
-                            selectedDepartments,
-                            setSelectedDepartments
-                          )
-                        }
-                        className="h-4 w-4 rounded border-[#E4EBE5] text-[#2E7D50] accent-[#2E7D50]"
-                      />
-                      <span>{dept}</span>
-                    </label>
-                  ))}
+                  {DEPARTMENT_FILTERS.map((dept) => {
+                    const count = facetCounts.departmentCounts[dept] ?? 0;
+                    const isChecked = selectedDepartments.includes(dept);
+                    return (
+                      <label
+                        key={dept}
+                        className="flex cursor-pointer items-center justify-between gap-2 text-sm text-[#202A26]"
+                      >
+                        <span className="flex items-center gap-2.5">
+                          <input
+                            type="checkbox"
+                            checked={isChecked}
+                            onChange={() =>
+                              toggleFilter(
+                                dept,
+                                selectedDepartments,
+                                setSelectedDepartments
+                              )
+                            }
+                            className="h-4 w-4 rounded border-[#E4EBE5] text-[#2E7D50] accent-[#2E7D50]"
+                          />
+                          <span className={count === 0 && !isChecked ? 'text-[#68756D]/70' : ''}>
+                            {dept}
+                          </span>
+                        </span>
+                        <span className="text-xs font-medium text-[#68756D] tabular-nums">
+                          ({count})
+                        </span>
+                      </label>
+                    );
+                  })}
                 </div>
               </div>
 
@@ -370,34 +468,56 @@ export default function Academics() {
                   By Program
                 </h3>
                 <div className="mt-3 space-y-2.5">
-                  {PROGRAM_FILTERS.map((prog) => (
-                    <label
-                      key={prog}
-                      className="flex cursor-pointer items-center gap-2.5 text-sm text-[#202A26]"
-                    >
-                      <input
-                        type="checkbox"
-                        checked={selectedPrograms.includes(prog)}
-                        onChange={() =>
-                          toggleFilter(prog, selectedPrograms, setSelectedPrograms)
-                        }
-                        className="h-4 w-4 rounded border-[#E4EBE5] text-[#2E7D50] accent-[#2E7D50]"
-                      />
-                      <span>{prog}</span>
-                    </label>
-                  ))}
+                  {PROGRAM_FILTERS.map((prog) => {
+                    const count = facetCounts.programCounts[prog] ?? 0;
+                    const isChecked = selectedPrograms.includes(prog);
+                    return (
+                      <label
+                        key={prog}
+                        className="flex cursor-pointer items-center justify-between gap-2 text-sm text-[#202A26]"
+                      >
+                        <span className="flex items-center gap-2.5">
+                          <input
+                            type="checkbox"
+                            checked={isChecked}
+                            onChange={() =>
+                              toggleFilter(prog, selectedPrograms, setSelectedPrograms)
+                            }
+                            className="h-4 w-4 rounded border-[#E4EBE5] text-[#2E7D50] accent-[#2E7D50]"
+                          />
+                          <span className={count === 0 && !isChecked ? 'text-[#68756D]/70' : ''}>
+                            {prog}
+                          </span>
+                        </span>
+                        <span className="text-xs font-medium text-[#68756D] tabular-nums">
+                          ({count})
+                        </span>
+                      </label>
+                    );
+                  })}
                 </div>
               </div>
 
-              {activeFilterCount > 0 && (
+              <div className="mt-6 space-y-2.5">
+                {activeFilterCount > 0 && (
+                  <button
+                    type="button"
+                    onClick={clearAllFilters}
+                    className="w-full rounded-xl border border-[#2E7D50]/30 bg-white py-2.5 text-xs font-semibold text-[#174B35] transition-colors hover:bg-[#E8F5E9]"
+                  >
+                    Clear All Filters
+                  </button>
+                )}
+
                 <button
                   type="button"
-                  onClick={clearAllFilters}
-                  className="mt-6 w-full rounded-xl border border-[#2E7D50]/30 bg-white py-2.5 text-xs font-semibold text-[#174B35] transition-colors hover:bg-[#E8F5E9]"
+                  onClick={() => setMobileFiltersOpen(false)}
+                  className="lg:hidden btn-primary w-full py-2.5 text-xs"
                 >
-                  Clear All Filters
+                  Show {filteredPrograms.length}{' '}
+                  {filteredPrograms.length === 1 ? 'Program' : 'Programs'}
                 </button>
-              )}
+              </div>
             </aside>
 
             {/* RIGHT CONTENT – Program Listing */}
@@ -417,7 +537,9 @@ export default function Academics() {
                   >
                     {LISTING_LEVEL_TABS.map((tab) => {
                       const isTabActive =
-                        (tab.id === 'all' && selectedTypes.length === 0) ||
+                        (tab.id === 'all' &&
+                          (selectedTypes.length === 0 ||
+                            selectedTypes.length === PROGRAM_TYPE_FILTERS.length)) ||
                         (tab.id === 'ug' &&
                           selectedTypes.length === 1 &&
                           selectedTypes[0] === 'UG Programs') ||
@@ -432,11 +554,10 @@ export default function Academics() {
                           role="tab"
                           aria-selected={isTabActive}
                           onClick={() => applyLevelTab(tab.id)}
-                          className={`rounded-full px-3.5 py-1.5 text-xs sm:text-sm font-medium transition-colors ${
-                            isTabActive
-                              ? 'bg-[#2E7D50] text-white shadow-sm'
-                              : 'border border-[#E4EBE5] bg-[#F6F9F6] text-[#202A26] hover:bg-[#E8F5E9] hover:text-[#174B35]'
-                          }`}
+                          className={`rounded-full px-3.5 py-1.5 text-xs sm:text-sm font-medium transition-colors ${isTabActive
+                            ? 'bg-[#2E7D50] text-white shadow-sm'
+                            : 'border border-[#E4EBE5] bg-[#F6F9F6] text-[#202A26] hover:bg-[#E8F5E9] hover:text-[#174B35]'
+                            }`}
                         >
                           {tab.label}
                         </button>
@@ -454,11 +575,10 @@ export default function Academics() {
                     type="button"
                     aria-pressed={viewMode === 'grid'}
                     onClick={() => setViewMode('grid')}
-                    className={`inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs sm:text-sm font-semibold transition-colors ${
-                      viewMode === 'grid'
-                        ? 'bg-[#2E7D50] text-white shadow-sm'
-                        : 'border border-[#E4EBE5] bg-white text-[#202A26] hover:bg-[#E8F5E9] hover:text-[#174B35]'
-                    }`}
+                    className={`inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs sm:text-sm font-semibold transition-colors ${viewMode === 'grid'
+                      ? 'bg-[#2E7D50] text-white shadow-sm'
+                      : 'border border-[#E4EBE5] bg-white text-[#202A26] hover:bg-[#E8F5E9] hover:text-[#174B35]'
+                      }`}
                   >
                     <LayoutGrid className="h-4 w-4" aria-hidden="true" />
                     <span>Grid</span>
@@ -468,17 +588,79 @@ export default function Academics() {
                     type="button"
                     aria-pressed={viewMode === 'list'}
                     onClick={() => setViewMode('list')}
-                    className={`inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs sm:text-sm font-semibold transition-colors ${
-                      viewMode === 'list'
-                        ? 'bg-[#2E7D50] text-white shadow-sm'
-                        : 'border border-[#E4EBE5] bg-white text-[#202A26] hover:bg-[#E8F5E9] hover:text-[#174B35]'
-                    }`}
+                    className={`inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs sm:text-sm font-semibold transition-colors ${viewMode === 'list'
+                      ? 'bg-[#2E7D50] text-white shadow-sm'
+                      : 'border border-[#E4EBE5] bg-white text-[#202A26] hover:bg-[#E8F5E9] hover:text-[#174B35]'
+                      }`}
                   >
                     <List className="h-4 w-4" aria-hidden="true" />
                     <span>List</span>
                   </button>
                 </div>
               </div>
+
+              {/* Active Filter Chips */}
+              {activeFilterCount > 0 && (
+                <div
+                  aria-label="Active Filters"
+                  className="mt-4 flex flex-wrap items-center gap-2"
+                >
+                  {searchQuery.trim() && (
+                    <button
+                      type="button"
+                      onClick={() => setSearchQuery('')}
+                      className="inline-flex items-center gap-1.5 rounded-full border border-[#D5EBDD] bg-[#E8F5E9] px-3 py-1 text-xs font-medium text-[#174B35] hover:bg-[#D5EBDD]"
+                    >
+                      <span>Search: &ldquo;{searchQuery.trim()}&rdquo;</span>
+                      <X className="h-3 w-3" aria-hidden="true" />
+                    </button>
+                  )}
+                  {selectedTypes.map((type) => (
+                    <button
+                      key={type}
+                      type="button"
+                      onClick={() => toggleTypeFilter(type)}
+                      className="inline-flex items-center gap-1.5 rounded-full border border-[#D5EBDD] bg-[#E8F5E9] px-3 py-1 text-xs font-medium text-[#174B35] hover:bg-[#D5EBDD]"
+                    >
+                      <span>{type}</span>
+                      <X className="h-3 w-3" aria-hidden="true" />
+                    </button>
+                  ))}
+                  {selectedDepartments.map((dept) => (
+                    <button
+                      key={dept}
+                      type="button"
+                      onClick={() =>
+                        toggleFilter(dept, selectedDepartments, setSelectedDepartments)
+                      }
+                      className="inline-flex items-center gap-1.5 rounded-full border border-[#D5EBDD] bg-[#E8F5E9] px-3 py-1 text-xs font-medium text-[#174B35] hover:bg-[#D5EBDD]"
+                    >
+                      <span>{dept}</span>
+                      <X className="h-3 w-3" aria-hidden="true" />
+                    </button>
+                  ))}
+                  {selectedPrograms.map((prog) => (
+                    <button
+                      key={prog}
+                      type="button"
+                      onClick={() =>
+                        toggleFilter(prog, selectedPrograms, setSelectedPrograms)
+                      }
+                      className="inline-flex items-center gap-1.5 rounded-full border border-[#D5EBDD] bg-[#E8F5E9] px-3 py-1 text-xs font-medium text-[#174B35] hover:bg-[#D5EBDD]"
+                    >
+                      <span>{prog}</span>
+                      <X className="h-3 w-3" aria-hidden="true" />
+                    </button>
+                  ))}
+                  <button
+                    type="button"
+                    onClick={clearAllFilters}
+                    className="text-xs font-semibold text-[#2E7D50] hover:text-[#174B35] underline underline-offset-2 ml-1"
+                  >
+                    Clear All
+                  </button>
+                </div>
+              )}
 
               {/* Programs Display */}
               {filteredPrograms.length === 0 ? (

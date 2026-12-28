@@ -34,7 +34,7 @@ export default function About() {
       <section className="relative overflow-hidden bg-[#174B35] text-white">
         <img
           src="/images/college.jpeg"
-          alt="Sharaf Arts & Science College campus courtyard in Padanna, Kasaragod"
+          alt="Sharaf Arts & Science College campus courtyard in Padne, Kasaragod"
           width={1600}
           height={900}
           className="absolute inset-0 h-full w-full object-cover object-[50%_38%]"
@@ -54,7 +54,7 @@ export default function About() {
                 About {COLLEGE_INFO.name}
               </h1>
               <p className="mt-2.5 max-w-2xl text-sm sm:text-base leading-relaxed text-[#E8F5E9]/95">
-                Established in {COLLEGE_INFO.established} at Padanna in Kasaragod district,{' '}
+                Established in {COLLEGE_INFO.established} at Padne in Kasaragod district,{' '}
                 {COLLEGE_INFO.name} is a self-financing institution approved by the Government of
                 Kerala and affiliated with {COLLEGE_INFO.affiliation}.
               </p>
@@ -105,7 +105,7 @@ export default function About() {
             </p>
             <p className="text-sm sm:text-[15px] leading-relaxed text-[#68756D]">
               Since its inception in {COLLEGE_INFO.established}, the college has focused on bridging
-              higher education access gaps in coastal Padanna and adjoining regions, creating a
+              higher education access gaps in coastal Padne and adjoining regions, creating a
               safe, disciplined, and academically focused environment supportive of young women and
               regional learners pursuing undergraduate and postgraduate degrees.
             </p>
@@ -135,7 +135,7 @@ export default function About() {
             <div className="overflow-hidden rounded-2xl border border-[#E4EBE5] bg-[#E8F5E9] shadow-card">
               <img
                 src="/images/college.jpeg"
-                alt="Sharaf Arts & Science College academic building and courtyard in Padanna, Kasaragod"
+                alt="Sharaf Arts & Science College academic building and courtyard in Padne, Kasaragod"
                 width={1600}
                 height={900}
                 className="aspect-[16/9] w-full object-cover object-[50%_38%]"
@@ -154,7 +154,7 @@ export default function About() {
           <SectionTitle
             eyebrow="Guiding Principles"
             title="Vision & Mission"
-            description="Our core educational purpose and commitments in serving students across Padanna and Kasaragod."
+            description="Our core educational purpose and commitments in serving students across Padne and Kasaragod."
             align="center"
           />
 
@@ -236,7 +236,7 @@ export default function About() {
           <SectionTitle
             eyebrow="Institutional History"
             title="Milestones in Educational Service"
-            description="Key chapters in the growth of Sharaf Arts & Science College, Padanna."
+            description="Key chapters in the growth of Sharaf Arts & Science College, Padne."
             align="center"
           />
 
@@ -284,8 +284,8 @@ export default function About() {
               </p>
             </div>
             <div className="mt-5 flex flex-wrap gap-2.5">
-              <Link to="/academics" className="btn-primary text-xs sm:text-sm py-2.5 px-4">
-                <span>Explore Programmes</span>
+              <Link to="/courses" className="btn-primary text-xs sm:text-sm py-2.5 px-4">
+                <span>Explore Courses</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
               <Link to="/contact" className="btn-secondary text-xs sm:text-sm py-2.5 px-4">

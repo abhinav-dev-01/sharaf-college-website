@@ -133,8 +133,8 @@ export default function HomeAcademicsSection() {
 
         {/* Centered Explore All CTA */}
         <div className="mt-10 flex justify-center">
-          <Link to="/academics" className="btn-primary">
-            <span>Explore All Academic Programs</span>
+          <Link to="/courses" className="btn-primary">
+            <span>Explore All Courses</span>
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>
         </div>

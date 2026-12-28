@@ -72,7 +72,7 @@ export default function Enquiry() {
 
   const buildWhatsappUrl = (fields) => {
     const lines = [
-      'Hello Sharaf Arts & Science College, Padanna,',
+      'Hello Sharaf Arts & Science College, Padne,',
       'I would like to make an admission enquiry.',
       '',
       `Student Name: ${fields.studentName.trim()}`,
@@ -114,7 +114,7 @@ export default function Enquiry() {
       <section className="relative overflow-hidden bg-[#174B35] text-white">
         <img
           src="/images/college.jpeg"
-          alt="Sharaf Arts & Science College campus courtyard in Padanna, Kasaragod"
+          alt="Sharaf Arts & Science College campus courtyard in Padne, Kasaragod"
           width={1600}
           height={900}
           className="absolute inset-0 h-full w-full object-cover object-[50%_38%]"
@@ -134,7 +134,7 @@ export default function Enquiry() {
                 Enquire Now
               </h1>
               <p className="mt-2.5 max-w-2xl text-sm sm:text-base leading-relaxed text-[#E8F5E9]/95">
-                Reach out to the Admissions Desk at {COLLEGE_INFO.name}, Padanna for programme
+                Reach out to the Admissions Desk at {COLLEGE_INFO.name}, Padne for programme
                 eligibility, Kannur University CAP guidelines, and seat availability across our UG
                 and PG courses.
               </p>

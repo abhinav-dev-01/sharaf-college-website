@@ -1,13 +1,20 @@
 import { Link } from 'react-router-dom';
 import { motion, useReducedMotion } from 'framer-motion';
-import { ArrowRight, CheckSquare } from 'lucide-react';
+import { ArrowRight, Award, CalendarDays, CheckSquare, UsersRound } from 'lucide-react';
+import AnimatedCounter from './AnimatedCounter';
 import { COLLEGE_INFO } from '../data/collegeInfo';
+
+const STATISTIC_ICONS = {
+  'Alumni Network': UsersRound,
+  'Established Since': CalendarDays,
+  'Years of Excellence': Award,
+};
 
 const ABOUT_HIGHLIGHTS = [
   {
     title: 'Our Vision & Mission',
     description:
-      'Committed to nurturing an inclusive, academically vibrant learning community that expands higher education access across Padanna and Kasaragod.',
+      'Committed to nurturing an inclusive, academically vibrant learning community that expands higher education access across Padne and Kasaragod.',
   },
   {
     title: 'Academic Excellence',
@@ -62,7 +69,7 @@ export default function WelcomeAboutSection() {
             <div className="relative z-10 ml-3 mt-3 w-[78%] sm:w-[75%] aspect-[4/3] overflow-hidden rounded-2xl border border-surface-border bg-primary-light shadow-soft">
               <img
                 src="/images/college.jpeg"
-                alt="Sharaf Arts & Science College campus building and courtyard in Padanna, Kasaragod"
+                alt="Sharaf Arts & Science College campus building and courtyard in Padne, Kasaragod"
                 width={1600}
                 height={900}
                 loading="lazy"
@@ -82,7 +89,7 @@ export default function WelcomeAboutSection() {
                 {COLLEGE_INFO.established}
               </span>
               <span className="text-[8px] sm:text-[9px] font-medium uppercase tracking-wider text-[#E8F5E9]">
-                Padanna
+                Padne
               </span>
             </div>
 
@@ -129,15 +136,26 @@ export default function WelcomeAboutSection() {
               Welcome to {COLLEGE_INFO.name}
             </h2>
 
-            <p className="mt-4 border-l-4 border-[#2E7D50] pl-4 text-sm sm:text-[15px] font-medium leading-relaxed text-[#202A26]">
-              Located in {COLLEGE_INFO.location.short}, {COLLEGE_INFO.name} is affiliated with{' '}
-              {COLLEGE_INFO.affiliation} and managed by the {COLLEGE_INFO.management.name}.
+            <p className="mt-4 border-l-4 border-[#2E7D50] pl-4 text-sm sm:text-[15px] leading-[1.7] text-[#202A26]">
+              Sharaf Arts &amp; Science College is a premier self-financing institution{' '}
+              <span className="font-semibold text-[#174B35]">
+                affiliated with Kannur University
+              </span>
+              , serving the educational needs of Northern Kerala{' '}
+              <span className="font-semibold text-[#174B35]">since 2003</span>. With{' '}
+              <span className="font-semibold text-[#174B35]">
+                over 23 years of academic experience
+              </span>
+              , the institution is committed to delivering{' '}
+              <span className="font-semibold text-[#174B35]">
+                rigorous, relevant and value-based education
+              </span>
+              .
             </p>
 
-            <p className="mt-3 text-sm sm:text-[15px] leading-relaxed text-[#68756D]">
-              Since {COLLEGE_INFO.established}, our institution has focused on expanding access to
-              higher education in Microbiology, Commerce, Management, and Computer Applications
-              within a disciplined, welcoming campus environment.
+            <p className="mt-4 text-sm sm:text-[15px] leading-[1.7] text-[#68756D]">
+              Guided by well-qualified faculty and a dedicated administration, the college strives to
+              provide quality higher education and shape responsible future professionals.
             </p>
 
             {/* Three Highlight Points */}
@@ -167,6 +185,99 @@ export default function WelcomeAboutSection() {
             </div>
           </motion.div>
         </div>
+
+        {/* Institutional Statistics Highlights */}
+        <motion.div
+          initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.45, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+          aria-label="Institutional Milestones"
+          className="mx-auto mt-8 sm:mt-10 max-w-2xl border-t border-[#E4EBE5] pt-6 sm:pt-8"
+        >
+          <div className="flex flex-wrap items-start justify-center gap-x-5 gap-y-5 sm:grid sm:grid-cols-3 sm:justify-items-center sm:gap-6">
+            {COLLEGE_INFO.statistics.map((stat, idx) => {
+              const Icon = STATISTIC_ICONS[stat.label] || Award;
+              const ringRadius = 47;
+              const ringCircumference = 2 * Math.PI * ringRadius;
+
+              return (
+                <motion.div
+                  key={stat.label}
+                  initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.2 }}
+                  transition={{
+                    duration: 0.4,
+                    delay: 0.08 * idx,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                  className="group flex flex-col items-center text-center"
+                >
+                  <AnimatedCounter
+                    target={stat.value}
+                    suffix={stat.suffix}
+                    duration={1200}
+                  >
+                    {({ progress, formatted }) => (
+                      <div className="relative flex h-24 w-24 sm:h-28 sm:w-28 lg:h-[120px] lg:w-[120px] flex-col items-center justify-center rounded-full bg-[#E8F5E9] shadow-soft transition-all duration-300 group-hover:-translate-y-1 group-hover:shadow-card">
+                        {/* Synchronized Circular Progress Ring */}
+                        <svg
+                          aria-hidden="true"
+                          viewBox="0 0 100 100"
+                          className="pointer-events-none absolute inset-0 h-full w-full -rotate-90"
+                        >
+                          <circle
+                            cx="50"
+                            cy="50"
+                            r={ringRadius}
+                            fill="none"
+                            stroke="#C8E4CE"
+                            strokeWidth="2.5"
+                          />
+                          <circle
+                            cx="50"
+                            cy="50"
+                            r={ringRadius}
+                            fill="none"
+                            stroke="#2E7D50"
+                            strokeWidth="2.8"
+                            strokeLinecap="round"
+                            strokeDasharray={ringCircumference}
+                            strokeDashoffset={ringCircumference * (1 - progress)}
+                          />
+                        </svg>
+
+                        {/* Inner Content Synced with Count Progress */}
+                        <div
+                          style={
+                            prefersReducedMotion
+                              ? undefined
+                              : {
+                                  transform: `scale(${0.92 + 0.08 * progress})`,
+                                }
+                          }
+                          className="relative z-10 flex flex-col items-center justify-center"
+                        >
+                          <Icon
+                            className="h-4 w-4 sm:h-[18px] sm:w-[18px] text-[#2E7D50] transition-transform duration-300 group-hover:scale-110"
+                            aria-hidden="true"
+                          />
+                          <div className="mt-1 font-heading text-lg sm:text-xl lg:text-2xl font-bold leading-none tracking-tight text-[#174B35]">
+                            {formatted}
+                          </div>
+                        </div>
+                      </div>
+                    )}
+                  </AnimatedCounter>
+                  <p className="mt-2.5 font-heading text-xs sm:text-[13px] font-semibold text-[#174B35]">
+                    {stat.label}
+                  </p>
+                </motion.div>
+              );
+            })}
+          </div>
+        </motion.div>
       </div>
     </section>
   );

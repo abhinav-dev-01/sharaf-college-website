@@ -44,7 +44,7 @@ export default function PrincipalMessageSection() {
           <div className="relative z-10 mx-auto -mb-12 h-44 w-40 overflow-hidden rounded-2xl border-4 border-white bg-[#E8F5E9] shadow-card ring-1 ring-[#E4EBE5] md:absolute md:left-0 md:top-1/2 md:mb-0 md:h-52 md:w-44 md:-translate-y-1/2 lg:h-56 lg:w-48">
             <img
               src="/images/princi%20image.jpg"
-              alt="Principal of Sharaf Arts & Science College, Padanna"
+              alt="Principal of Sharaf Arts & Science College, Padne"
               width={200}
               height={224}
               className="h-full w-full object-cover object-top"

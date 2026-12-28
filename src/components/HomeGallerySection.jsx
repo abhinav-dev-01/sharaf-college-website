@@ -55,18 +55,20 @@ function AchieverScrollCard({
       aria-hidden={isDuplicate || undefined}
       tabIndex={isDuplicate ? -1 : 0}
       onClick={onSelect}
-      aria-label={`Open ${achiever.programme} achiever photo preview`}
-      className={`group relative block h-[124px] sm:h-[144px] w-[190px] sm:w-[230px] shrink-0 overflow-hidden rounded-2xl border border-[#E4EBE5] bg-white shadow-soft transition-all duration-300 hover:-translate-y-1 hover:border-[#2E7D50]/45 hover:shadow-card focus-visible:outline-[#2E7D50] ${className}`}
+      aria-label={`Open ${achiever.studentName} achiever poster preview`}
+      className={`group relative block aspect-square w-[156px] sm:w-[178px] shrink-0 overflow-hidden rounded-2xl border border-[#D5EBDD] bg-white p-1.5 shadow-soft transition-all duration-300 hover:-translate-y-1 hover:border-[#2E7D50]/60 hover:shadow-card focus-visible:outline-[#2E7D50] ${className}`}
     >
-      <img
-        src={achiever.image}
-        alt={achiever.imageAlt}
-        loading="lazy"
-        width={460}
-        height={308}
-        className="h-full w-full object-cover object-[50%_20%] transition-transform duration-500 group-hover:scale-105"
-      />
-      <span className="absolute right-2.5 bottom-2.5 inline-flex h-7 w-7 items-center justify-center rounded-lg bg-white/95 text-[#174B35] opacity-0 shadow-sm transition-opacity duration-200 group-hover:opacity-100">
+      <div className="h-full w-full overflow-hidden rounded-xl bg-[#F6F9F6]">
+        <img
+          src={achiever.image}
+          alt={achiever.imageAlt}
+          loading="lazy"
+          width={356}
+          height={356}
+          className="h-full w-full object-contain transition-transform duration-500 group-hover:scale-[1.03]"
+        />
+      </div>
+      <span className="absolute right-2.5 bottom-2.5 inline-flex h-6 w-6 items-center justify-center rounded-lg bg-white/95 text-[#174B35] opacity-0 shadow-sm transition-opacity duration-200 group-hover:opacity-100">
         <ZoomIn className="h-3.5 w-3.5" aria-hidden="true" />
       </span>
     </button>
@@ -144,7 +146,7 @@ export default function HomeGallerySection() {
       const container = achieversTrackRef.current;
       if (container) {
         container.scrollBy({
-          left: direction * 246,
+          left: direction * 194,
           behavior: 'smooth',
         });
       }
@@ -166,7 +168,7 @@ export default function HomeGallerySection() {
             Campus Photo Gallery
           </h2>
           <p className="mt-2.5 text-sm sm:text-base text-[#68756D]">
-            Glimpses of our classrooms, laboratories, library, seminar hall, and campus life in Padanna.
+            Glimpses of our classrooms, laboratories, library, seminar hall, and campus life in Padne.
           </p>
         </div>
 
@@ -550,11 +552,11 @@ export default function HomeGallerySection() {
               </button>
             </div>
 
-            <div className="relative bg-[#174B35]">
+            <div className="relative bg-[#F6F9F6] p-3 sm:p-4">
               <img
                 src={activeAchieverItem.image}
                 alt={activeAchieverItem.imageAlt}
-                className="max-h-[52vh] w-full object-cover object-[50%_20%]"
+                className="mx-auto max-h-[58vh] w-full rounded-xl object-contain"
               />
               <button
                 type="button"

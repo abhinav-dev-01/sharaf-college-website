@@ -1,6 +1,6 @@
 # Sharaf Arts & Science College Website (`frontend`)
 
-Static, SEO-optimized, responsive React + Vite + Tailwind CSS website for **Sharaf Arts & Science College, Padanna, Kasaragod, Kerala** (Affiliated to Kannur University).
+Static, SEO-optimized, responsive React + Vite + Tailwind CSS website for **Sharaf Arts & Science College, Padne, Kasaragod, Kerala** (Affiliated to Kannur University).
 
 ## Tech Stack
 - **React 18** + **Vite**

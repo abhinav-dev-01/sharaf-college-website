@@ -2,25 +2,20 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   ArrowRight,
-  Award,
   Camera,
   ChevronLeft,
   ChevronRight,
   Columns3,
-  GraduationCap,
   LayoutGrid,
-  Sparkles,
-  Trophy,
   X,
   ZoomIn,
 } from 'lucide-react';
 import SEO from '../components/SEO';
 import Breadcrumb from '../components/Breadcrumb';
-import SectionTitle from '../components/SectionTitle';
+import AchievementsShowcase from '../components/AchievementsShowcase';
 import { PAGE_SEO } from '../utils/seoConfig';
 import { buildBreadcrumbSchema } from '../utils/structuredData';
 import {
-  ACHIEVER_DEPARTMENTS,
   GALLERY_CATEGORIES,
   GALLERY_ITEMS,
   TOP_ACHIEVERS,
@@ -31,7 +26,6 @@ export default function Gallery() {
   const [selectedCategory, setSelectedCategory] = useState('All');
   const [viewLayout, setViewLayout] = useState('editorial');
   const [lightboxIndex, setLightboxIndex] = useState(null);
-  const [selectedAchieverDept, setSelectedAchieverDept] = useState('All Departments');
 
   const breadcrumbs = [{ name: 'Gallery', path: '/gallery' }];
 
@@ -40,20 +34,15 @@ export default function Gallery() {
       ? GALLERY_ITEMS
       : GALLERY_ITEMS.filter((item) => item.category === selectedCategory);
 
-  const filteredAchievers =
-    selectedAchieverDept === 'All Departments'
-      ? TOP_ACHIEVERS
-      : TOP_ACHIEVERS.filter((item) => item.department === selectedAchieverDept);
-
   useEffect(() => {
     if (lightboxIndex === null) return undefined;
 
     const handleKeyDown = (e) => {
-      if (e.key === 'Escape') setLightboxIndex(null);
-      if (e.key === 'ArrowRight') {
+      if (e.key === 'Escape') {
+        setLightboxIndex(null);
+      } else if (e.key === 'ArrowRight') {
         setLightboxIndex((prev) => (prev + 1) % filteredItems.length);
-      }
-      if (e.key === 'ArrowLeft') {
+      } else if (e.key === 'ArrowLeft') {
         setLightboxIndex((prev) => (prev - 1 + filteredItems.length) % filteredItems.length);
       }
     };
@@ -82,7 +71,7 @@ export default function Gallery() {
       <section className="relative overflow-hidden bg-[#174B35] text-white">
         <img
           src="/images/college.jpeg"
-          alt="Sharaf Arts & Science College campus courtyard in Padanna, Kasaragod"
+          alt="Sharaf Arts & Science College campus courtyard in Padne, Kasaragod"
           width={1600}
           height={900}
           className="absolute inset-0 h-full w-full object-cover object-[50%_38%]"
@@ -103,7 +92,7 @@ export default function Gallery() {
               </h1>
               <p className="mt-2.5 max-w-2xl text-sm sm:text-base leading-relaxed text-[#E8F5E9]/95">
                 Explore campus spaces, science and computing laboratories, library study halls, and
-                student distinction across {COLLEGE_INFO.name}, Padanna.
+                student distinction across {COLLEGE_INFO.name}, Padne.
               </p>
             </div>
 
@@ -116,12 +105,12 @@ export default function Gallery() {
                   </span>
                 </div>
                 <div className="flex items-center justify-between gap-3 border-t border-white/15 pt-2.5">
-                  <span className="text-[#D5EBDD]">Student Recognition</span>
+                  <span className="text-[#D5EBDD]">Student Roll of Honour</span>
                   <a
                     href="#top-achievers"
                     className="inline-flex items-center gap-1 font-heading font-semibold text-white hover:underline"
                   >
-                    <span>Jump to Top Achievers</span>
+                    <span>{TOP_ACHIEVERS.length} Honour Boards</span>
                     <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                   </a>
                 </div>
@@ -259,7 +248,7 @@ export default function Gallery() {
                   </div>
 
                   <div className="mt-6 flex items-center justify-between border-t border-[#E4EBE5] pt-4 text-xs text-[#68756D]">
-                    <span>Padanna, Kasaragod Campus</span>
+                    <span>Padne, Kasaragod Campus</span>
                     <button
                       type="button"
                       onClick={() => setLightboxIndex(0)}
@@ -321,147 +310,8 @@ export default function Gallery() {
         </div>
       </section>
 
-      {/* 2. Top Achievers & Academic Distinction Showcase */}
-      <section
-        id="top-achievers"
-        aria-labelledby="top-achievers-heading"
-        className="border-t border-[#E4EBE5] bg-[#F6F9F6] py-12 sm:py-16"
-      >
-        <div className="container-page">
-          <SectionTitle
-            eyebrow="Roll of Honour"
-            title="Top Achievers & Academic Distinction"
-            description="Honouring university rank holders, semester toppers, and co-curricular achievers across our Kannur University affiliated programmes."
-            align="center"
-          />
-
-          {/* Creative Spotlight Honours Banner */}
-          <div className="mt-8 rounded-2xl bg-[#174B35] p-6 sm:p-8 text-white shadow-card">
-            <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-center">
-              <div className="lg:col-span-8">
-                <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3.5 py-1 text-xs font-semibold text-[#D5EBDD]">
-                  <Trophy className="h-3.5 w-3.5 text-[#E8F5E9]" aria-hidden="true" />
-                  <span>Academic Excellence &amp; Co-Curricular Roll of Honour</span>
-                </div>
-                <h3
-                  id="top-achievers-heading"
-                  className="mt-3 font-heading text-xl sm:text-2xl font-bold text-white"
-                >
-                  Celebrating Student Dedication &amp; University Distinction
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-[#E8F5E9]/90">
-                  Sharaf Arts &amp; Science College recognises outstanding student achievements in
-                  Kannur University undergraduate and postgraduate examinations, laboratory
-                  research, sports, and cultural events. Verified student names, rank positions, and
-                  portraits are updated directly by the Academic Office upon result publication.
-                </p>
-              </div>
-
-              <div className="lg:col-span-4 grid grid-cols-2 gap-3">
-                <div className="rounded-xl border border-white/15 bg-white/10 p-3.5">
-                  <Award className="h-5 w-5 text-[#D5EBDD]" aria-hidden="true" />
-                  <p className="mt-2 font-heading text-sm font-bold text-white">UG &amp; PG</p>
-                  <p className="text-[11px] text-[#D5EBDD]">Departmental Merit</p>
-                </div>
-                <div className="rounded-xl border border-white/15 bg-white/10 p-3.5">
-                  <Sparkles className="h-5 w-5 text-[#D5EBDD]" aria-hidden="true" />
-                  <p className="mt-2 font-heading text-sm font-bold text-white">Arts &amp; Sports</p>
-                  <p className="text-[11px] text-[#D5EBDD]">University Participation</p>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* Department Filter Tabs */}
-          <div
-            role="tablist"
-            aria-label="Filter top achievers by department"
-            className="mt-7 flex flex-wrap items-center justify-center gap-2"
-          >
-            {ACHIEVER_DEPARTMENTS.map((dept) => {
-              const isSelected = selectedAchieverDept === dept;
-              return (
-                <button
-                  key={dept}
-                  type="button"
-                  role="tab"
-                  aria-selected={isSelected}
-                  onClick={() => setSelectedAchieverDept(dept)}
-                  className={`rounded-full px-4 py-2 text-xs sm:text-sm font-medium transition-colors ${isSelected
-                    ? 'bg-[#2E7D50] text-white shadow-sm'
-                    : 'border border-[#E4EBE5] bg-white text-[#202A26] hover:bg-[#E8F5E9] hover:text-[#174B35]'
-                    }`}
-                >
-                  {dept}
-                </button>
-              );
-            })}
-          </div>
-
-          {/* Achiever Honours Plaque Grid */}
-          <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {filteredAchievers.map((achiever) => (
-              <article
-                key={achiever.id}
-                className="group flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-[#E4EBE5] bg-white shadow-soft transition-all duration-300 hover:-translate-y-0.5 hover:shadow-card"
-              >
-                <div>
-                  <div className="aspect-[16/9] w-full overflow-hidden bg-[#E8F5E9]">
-                    <img
-                      src={achiever.image}
-                      alt={achiever.imageAlt}
-                      loading="lazy"
-                      width={640}
-                      height={360}
-                      className="h-full w-full object-cover object-[50%_20%] transition-transform duration-500 group-hover:scale-105"
-                    />
-                  </div>
-
-                  <div className="p-5 sm:p-6 pb-0">
-                    <span className="mb-2.5 inline-flex items-center gap-1.5 rounded-full bg-[#E8F5E9] px-2.5 py-0.5 text-[11px] font-semibold text-[#174B35]">
-                      <GraduationCap className="h-3.5 w-3.5 text-[#2E7D50]" aria-hidden="true" />
-                      <span>{achiever.badge}</span>
-                    </span>
-                    <p className="text-xs font-semibold uppercase tracking-wider text-[#2E7D50]">
-                      {achiever.programme}
-                    </p>
-                    <h3 className="mt-1 font-heading text-lg font-bold text-[#174B35]">
-                      {achiever.studentName}
-                    </h3>
-                    <p className="mt-1 text-xs font-semibold text-[#202A26]">
-                      {achiever.achievement}
-                    </p>
-                    <p className="mt-2.5 text-sm leading-relaxed text-[#68756D]">
-                      {achiever.summary}
-                    </p>
-                  </div>
-                </div>
-
-                <div className="mx-5 sm:mx-6 mt-5 mb-5 sm:mb-6 flex items-center justify-between gap-2 border-t border-[#E4EBE5] pt-4 text-xs">
-                  <span className="text-[#68756D]">{achiever.session}</span>
-                  {achiever.courseSlug ? (
-                    <Link
-                      to={`/courses/${achiever.courseSlug}`}
-                      className="inline-flex items-center gap-1 font-semibold text-[#2E7D50] hover:text-[#174B35]"
-                    >
-                      <span>View Programme</span>
-                      <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                    </Link>
-                  ) : (
-                    <Link
-                      to="/contact"
-                      className="inline-flex items-center gap-1 font-semibold text-[#2E7D50] hover:text-[#174B35]"
-                    >
-                      <span>Office Verification</span>
-                      <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                    </Link>
-                  )}
-                </div>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
+      {/* 2. Achievements & University Rank Holders (40% Carousel / 60% Bento Grid) */}
+      <AchievementsShowcase />
 
       {/* Accessible Lightbox Modal */}
       {activeItem && (

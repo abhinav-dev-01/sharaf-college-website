@@ -7,7 +7,7 @@ import FloatingContactActions from './components/FloatingContactActions';
 
 const Home = lazy(() => import('./pages/Home'));
 const About = lazy(() => import('./pages/About'));
-const Academics = lazy(() => import('./pages/Academics'));
+const Courses = lazy(() => import('./pages/Courses'));
 const CourseDetails = lazy(() => import('./pages/CourseDetails'));
 const Facilities = lazy(() => import('./pages/Facilities'));
 const Gallery = lazy(() => import('./pages/Gallery'));
@@ -70,7 +70,8 @@ export default function App() {
             <Routes>
               <Route path="/" element={<Home />} />
               <Route path="/about" element={<About />} />
-              <Route path="/academics" element={<Academics />} />
+              <Route path="/courses" element={<Courses />} />
+              <Route path="/academics" element={<Courses />} />
               <Route path="/courses/:slug" element={<CourseDetails />} />
               <Route path="/facilities" element={<Facilities />} />
               <Route path="/gallery" element={<Gallery />} />

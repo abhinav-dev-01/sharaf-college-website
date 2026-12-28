@@ -9,7 +9,7 @@ fs.mkdirSync(outputDir, { recursive: true });
 const MAPPING = [
   {
     src: 'kerala_college_campus_1797827417216.jpg',
-    dest: 'sharaf-college-campus-padanna.webp',
+    dest: 'sharaf-college-campus-padne.webp',
     width: 1440,
   },
   {

@@ -17,7 +17,7 @@ const COURSES_SLUGS = [
 const STATIC_ROUTES = [
   '/',
   '/about',
-  '/academics',
+  '/courses',
   '/facilities',
   '/gallery',
   '/contact',

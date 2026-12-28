@@ -32,7 +32,7 @@ export default function Facilities() {
           </h1>
           <p className="mt-3 max-w-3xl text-base leading-relaxed text-ink-muted">
             Practical laboratories, library collections, classrooms, seminar spaces, and accessible
-            campus grounds supporting undergraduate and postgraduate learning in Padanna.
+            campus grounds supporting undergraduate and postgraduate learning in Padne.
           </p>
         </div>
       </section>
@@ -51,7 +51,7 @@ export default function Facilities() {
                 Schedule a Campus Visit
               </h2>
               <p className="mt-1 text-sm text-ink-muted">
-                Prospective students and parents are welcome to visit our Padanna campus during
+                Prospective students and parents are welcome to visit our Padne campus during
                 office hours to view classrooms and laboratory facilities.
               </p>
             </div>

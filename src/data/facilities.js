@@ -45,8 +45,8 @@ export const FACILITIES = [
     id: 'classrooms',
     title: 'Well-Ventilated Classrooms',
     category: 'Learning Spaces',
-    image: '/images/sharaf-college-campus-padanna.webp',
-    imageAlt: 'Academic building housing classrooms at Sharaf Arts & Science College, Padanna',
+    image: '/images/sharaf-college-campus-padne.webp',
+    imageAlt: 'Academic building housing classrooms at Sharaf Arts & Science College, Padne',
     shortDescription:
       'Spacious, naturally lit lecture rooms designed for interactive teaching, group discussions, and focused undergraduate and postgraduate instruction.',
     details: [
@@ -74,12 +74,12 @@ export const FACILITIES = [
     title: 'Sports & Campus Grounds',
     category: 'Student Wellness',
     image: '/images/sharaf-college-campus-grounds.webp',
-    imageAlt: 'Green sports ground and palm-lined campus lawn at Sharaf Arts & Science College, Padanna',
+    imageAlt: 'Green sports ground and palm-lined campus lawn at Sharaf Arts & Science College, Padne',
     shortDescription:
       'Open green grounds and recreational areas encouraging physical fitness, team spirit, and participation in Kannur University sports activities.',
     details: [
       'Open-air grounds for outdoor athletics, football, cricket practice, and annual sports meets.',
-      'Green, serene campus environment in Padanna conducive to balanced student life.',
+      'Green, serene campus environment in Padne conducive to balanced student life.',
       'Verify availability of specific indoor/outdoor sports equipment with the Physical Education desk.',
     ],
   },
@@ -87,12 +87,12 @@ export const FACILITIES = [
     id: 'transportation',
     title: 'Transportation & Connectivity',
     category: 'Campus Access',
-    image: '/images/sharaf-college-campus-padanna.webp',
-    imageAlt: 'Campus entrance and access road at Sharaf Arts & Science College, Padanna',
+    image: '/images/sharaf-college-campus-padne.webp',
+    imageAlt: 'Campus entrance and access road at Sharaf Arts & Science College, Padne',
     shortDescription:
-      'Accessible location near Cheruvathur with regional road connectivity across Padanna, Trikaripur, and neighbouring Kasaragod towns.',
+      'Accessible location near Cheruvathur with regional road connectivity across Padne, Trikaripur, and neighbouring Kasaragod towns.',
     details: [
-      'Located at Kolangattumala, Kaithakkadu P.O., Padanna, accessible via Cheruvathur.',
+      'Located at Kolangattumala, Kaithakkadu P.O., Padne, accessible via Cheruvathur.',
       'Nearest railway hub: Cheruvathur Railway Station, with frequent local bus services nearby.',
       'Verify current college bus routes and schedules directly with the College Office.',
     ],

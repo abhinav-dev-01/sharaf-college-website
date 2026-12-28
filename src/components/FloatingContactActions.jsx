@@ -43,7 +43,7 @@ export default function FloatingContactActions() {
   const isVisible = !isHome || showOnHome;
 
   const whatsappUrl = buildWhatsappUrl(
-    'Hello, I would like to enquire about admissions at Sharaf Arts & Science College, Padanna.'
+    'Hello, I would like to enquire about admissions at Sharaf Arts & Science College, Padne.'
   );
   const telUrl = `tel:${COLLEGE_INFO.contact.primaryPhone.replace(/-/g, '')}`;
 

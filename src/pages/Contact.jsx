@@ -81,7 +81,7 @@ export default function Contact() {
       <section className="relative overflow-hidden bg-[#174B35] text-white">
         <img
           src="/images/college.jpeg"
-          alt="Sharaf Arts & Science College campus courtyard in Padanna, Kasaragod"
+          alt="Sharaf Arts & Science College campus courtyard in Padne, Kasaragod"
           width={1600}
           height={900}
           className="absolute inset-0 h-full w-full object-cover object-[50%_38%]"
@@ -101,7 +101,7 @@ export default function Contact() {
                 Contact {COLLEGE_INFO.name}
               </h1>
               <p className="mt-2.5 max-w-2xl text-sm sm:text-base leading-relaxed text-[#E8F5E9]/95">
-                Reach the College Office in Padanna, Kasaragod for admission queries, academic
+                Reach the College Office in Padne, Kasaragod for admission queries, academic
                 verification, or campus directions.
               </p>
             </div>
@@ -249,7 +249,7 @@ export default function Contact() {
                       Campus Directions
                     </h2>
                     <p className="mt-1 text-xs sm:text-sm leading-relaxed text-[#202A26]/85">
-                      Located at Kolangattumala, Kaithakkadu P.O. in Padanna, accessible via
+                      Located at Kolangattumala, Kaithakkadu P.O. in Padne, accessible via
                       Cheruvathur along NH-66. Nearest railway hub:{' '}
                       {COLLEGE_INFO.location.nearestRailway}.
                     </p>
@@ -437,7 +437,7 @@ export default function Contact() {
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E4EBE5] px-5 py-3.5">
               <div>
                 <h2 className="font-heading text-base font-bold text-[#174B35]">
-                  Campus Location Map (Padanna, Kasaragod)
+                  Campus Location Map (Padne, Kasaragod)
                 </h2>
                 <p className="text-xs text-[#68756D]">
                   {COLLEGE_INFO.location.addressLine1}, {COLLEGE_INFO.location.addressLine2},{' '}
@@ -455,7 +455,7 @@ export default function Contact() {
               </a>
             </div>
             <iframe
-              title="Sharaf Arts & Science College Padanna Map"
+              title="Sharaf Arts & Science College Padne Map"
               src={COLLEGE_INFO.location.googleMapsEmbedUrl}
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"

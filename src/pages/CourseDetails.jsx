@@ -29,22 +29,22 @@ export default function CourseDetails() {
   const relatedCourses = COURSES.filter((c) => c.slug !== course.slug).slice(0, 3);
   const courseWhatsappUrl = buildCourseWhatsappUrl(course);
   const breadcrumbs = [
-    { name: 'Academics', path: '/academics' },
+    { name: 'Courses', path: '/courses' },
     { name: course.shortName, path: `/courses/${course.slug}` },
   ];
 
   return (
     <>
       <SEO
-        title={`${course.name} | ${COLLEGE_INFO.name}, Padanna`}
-        description={`${course.name} at ${COLLEGE_INFO.name}, Padanna, Kasaragod (Affiliated to ${COLLEGE_INFO.affiliation}). Review duration, eligibility, highlights, and career opportunities.`}
+        title={`${course.name} | ${COLLEGE_INFO.name}, Padne`}
+        description={`${course.name} at ${COLLEGE_INFO.name}, Padne, Kasaragod (Affiliated to ${COLLEGE_INFO.affiliation}). Review duration, eligibility, highlights, and career opportunities.`}
         path={`/courses/${course.slug}`}
         image={course.image}
         keywords={[
           course.name,
           `${course.shortName} Kasaragod`,
           `${course.shortName} Kannur University`,
-          'Sharaf Arts and Science College Padanna',
+          'Sharaf Arts and Science College Padne',
         ]}
         structuredData={[buildCourseSchema(course), buildBreadcrumbSchema(breadcrumbs)]}
       />
@@ -56,11 +56,11 @@ export default function CourseDetails() {
         <div className="container-page grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center">
           <div className="lg:col-span-7">
             <Link
-              to="/academics"
+              to="/courses"
               className="inline-flex items-center gap-1.5 text-xs font-semibold text-primary hover:text-primary-dark"
             >
               <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Back to All Programs</span>
+              <span>Back to All Courses</span>
             </Link>
 
             <div className="mt-4 flex flex-wrap items-center gap-2">
@@ -91,8 +91,8 @@ export default function CourseDetails() {
                 <span>Enquire Now</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </a>
-              <Link to="/academics" className="btn-secondary">
-                <span>All Programmes</span>
+              <Link to="/courses" className="btn-secondary">
+                <span>All Courses</span>
               </Link>
             </div>
           </div>

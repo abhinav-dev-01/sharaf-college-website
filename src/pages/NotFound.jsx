@@ -31,9 +31,9 @@ export default function NotFound() {
               <Home className="h-4 w-4" aria-hidden="true" />
               <span>Return to Home</span>
             </Link>
-            <Link to="/academics" className="btn-secondary">
+            <Link to="/courses" className="btn-secondary">
               <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-              <span>Explore Academics</span>
+              <span>Explore Courses</span>
             </Link>
           </div>
         </div>

@@ -8,7 +8,7 @@ import logoSvg from '../assets/logo/sharaf-logo.svg';
 export const NAV_ITEMS = [
   { label: 'Home', to: '/' },
   { label: 'About Us', to: '/about' },
-  { label: 'Academics', to: '/academics' },
+  { label: 'Courses', to: '/courses' },
   { label: 'Gallery', to: '/gallery' },
   { label: 'Contact', to: '/contact' },
 ];
@@ -58,7 +58,7 @@ export default function Navbar() {
               <span className="block truncate font-heading text-sm sm:text-base font-bold text-primary-dark leading-tight">
                 {COLLEGE_INFO.name}
               </span>
-              <span className="block truncate text-[11px] sm:text-xs font-medium text-ink-muted">
+              <span className="block truncate text-[11px] sm:text-xs font-semibold text-ink-muted">
                 {COLLEGE_INFO.location.short} • {COLLEGE_INFO.affiliation}
               </span>
             </div>
@@ -72,8 +72,8 @@ export default function Navbar() {
                 to={item.to}
                 end={item.to === '/'}
                 className={({ isActive }) =>
-                  `relative rounded-lg px-3 py-2 text-sm font-medium transition-colors ${isActive
-                      ? 'bg-primary-light/70 text-primary-dark font-semibold'
+                  `relative rounded-lg px-3 py-2 text-sm font-semibold transition-colors ${isActive
+                      ? 'bg-primary-light/70 text-primary-dark'
                       : 'text-ink hover:bg-surface-bg hover:text-primary after:absolute after:inset-x-3 after:bottom-1 after:h-0.5 after:origin-left after:scale-x-0 after:rounded-full after:bg-primary/60 after:transition-transform after:duration-200 hover:after:scale-x-100'
                   }`
                 }
@@ -172,8 +172,8 @@ export default function Navbar() {
                     end={item.to === '/'}
                     onClick={() => setMobileOpen(false)}
                     className={({ isActive }) =>
-                      `flex items-center justify-between rounded-xl px-3.5 py-2.5 text-sm font-medium transition-colors ${isActive
-                          ? 'bg-[#E8F5E9]/90 text-[#174B35] font-semibold border border-[#D5EBDD]/70'
+                      `flex items-center justify-between rounded-xl px-3.5 py-2.5 text-sm font-semibold transition-colors ${isActive
+                          ? 'bg-[#E8F5E9]/90 text-[#174B35] border border-[#D5EBDD]/70'
                           : 'text-[#202A26] hover:bg-white/70 hover:text-[#2E7D50]'
                       }`
                     }

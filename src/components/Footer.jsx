@@ -48,7 +48,7 @@ export default function Footer() {
               {[
                 { label: 'Home', to: '/' },
                 { label: 'About Us', to: '/about' },
-                { label: 'Academic Programs', to: '/academics' },
+                { label: 'Courses', to: '/courses' },
                 { label: 'Campus Facilities', to: '/facilities' },
                 { label: 'Photo Gallery', to: '/gallery' },
                 { label: 'Contact Us', to: '/contact' },
@@ -150,7 +150,7 @@ export default function Footer() {
       <div className="border-t border-white/10 bg-black/15">
         <div className="container-page flex flex-col sm:flex-row items-center justify-between gap-2 py-3.5 text-[11px] sm:text-xs text-white/75">
           <p>
-            © {currentYear} {COLLEGE_INFO.name}, Padanna. Managed by {COLLEGE_INFO.management.name}.
+            © {currentYear} {COLLEGE_INFO.name}, Padne. Managed by {COLLEGE_INFO.management.name}.
           </p>
           <p>Affiliated to {COLLEGE_INFO.affiliation}, Kerala</p>
         </div>
