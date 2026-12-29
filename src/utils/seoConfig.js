@@ -35,11 +35,11 @@ export const PAGE_SEO = {
   about: {
     title: 'About Us | Sharaf Arts & Science College, Padne',
     description:
-      'Learn about Sharaf Arts & Science College, established in 2003 by Khidmath Organisation of Padne (KOP) in Kasaragod and affiliated with Kannur University.',
+      'Learn about Sharaf Arts & Science College, established in 2003, owned and run by Sharaf Arts & Science College Committee, Padanna and affiliated with Kannur University.',
     path: '/about',
     keywords: [
       'About Sharaf Arts and Science College',
-      'Khidmath Organisation of Padne',
+      'Sharaf Arts and Science College Committee Padanna',
       'Kannur University Affiliated College',
       'Higher Education in Padne Kasaragod',
     ],
@@ -47,12 +47,12 @@ export const PAGE_SEO = {
   courses: {
     title: 'Courses & Academic Programs | Sharaf Arts & Science College',
     description:
-      'Explore undergraduate and postgraduate degree programs at Sharaf Arts & Science College, Padne, affiliated with Kannur University: BBA Travel and Tourism Management, B.Com Computer Application, BCA, B.Sc. Microbiology, and M.Sc. Microbiology.',
+      'Explore undergraduate and postgraduate degree programs at Sharaf Arts & Science College, Padne, affiliated with Kannur University: BBA Travel and Tourism Management, B.Com with Computer Application, Bachelor of Computer Application (BCA), B.Sc. Microbiology, and M.Sc. Microbiology.',
     path: '/courses',
     keywords: [
       'BBA Travel and Tourism Kasaragod',
-      'B.Com Computer Application Kasaragod',
-      'BCA College in Kasaragod',
+      'B.Com with Computer Application Kasaragod',
+      'Bachelor of Computer Application BCA College in Kasaragod',
       'B.Sc Microbiology M.Sc Microbiology Padne',
       'Kannur University Degree Courses',
     ],
@@ -94,7 +94,7 @@ export const PAGE_SEO = {
   enquiry: {
     title: 'Academic & Admission Enquiry | Sharaf Arts & Science College',
     description:
-      'Enquire about UG and PG degree programmes (BBA Travel & Tourism Management, B.Com Computer Application, BCA, B.Sc. Microbiology, M.Sc. Microbiology) at Sharaf Arts & Science College, Padne.',
+      'Enquire about UG and PG degree programmes (BBA Travel & Tourism Management, B.Com with Computer Application, Bachelor of Computer Application (BCA), B.Sc. Microbiology, M.Sc. Microbiology) at Sharaf Arts & Science College, Padne.',
     path: '/enquiry',
     keywords: [
       'Sharaf College Admission Enquiry',

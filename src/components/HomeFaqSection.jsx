@@ -6,12 +6,12 @@ const FAQ_ITEMS = [
   {
     question: 'Which university is Sharaf Arts & Science College affiliated to?',
     answer:
-      'Sharaf Arts & Science College, Padne is affiliated with Kannur University and approved by the Government of Kerala as a self-financing college established in 2003 by the Khidmath Organisation of Padne (KOP).',
+      'Sharaf Arts & Science College, Padne is affiliated with Kannur University and approved by the Government of Kerala as a self-financing college established in 2003, owned and run by Sharaf Arts & Science College Committee, Padanna.',
   },
   {
     question: 'What undergraduate and postgraduate programmes are offered?',
     answer:
-      'The college offers four undergraduate programmes (BBA - Travel and Tourism Management, B.Com Computer Application, BCA, and B.Sc. Microbiology) and one postgraduate programme (M.Sc. Microbiology).',
+      'The college offers four undergraduate programmes (BBA - Travel and Tourism Management, B.Com with Computer Application, Bachelor of Computer Application (BCA), and B.Sc. Microbiology) and one postgraduate programme (M.Sc. Microbiology).',
   },
   {
     question: 'How are admissions conducted for UG and PG programmes?',
@@ -26,7 +26,7 @@ const FAQ_ITEMS = [
   {
     question: 'Where is the college located and how can visitors reach the campus?',
     answer:
-      'The campus is located at Kolangattumala, Kaithakkadu P.O., via Cheruvathur, Padne in Kasaragod district, Kerala (PIN 671313), accessible from Cheruvathur town and Cheruvathur Railway Station along NH-66.',
+      'The campus is located at Kolangattumala, Kaithakkadu P.O., via Cheruvathur, Padne in Kasaragod district, Kerala (PIN 671313) along NH-66. Nearest NH Bus Stand: Cheruvathur 3 KM. Nearest Railway Station: Cheruvathur 2.5 KM.',
   },
   {
     question: 'What are the College Office hours for enquiries?',

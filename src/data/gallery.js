@@ -39,7 +39,7 @@ export const GALLERY_ITEMS = [
     category: 'Laboratories',
     image: '/images/sharaf-college-computer-lab.webp',
     alt: 'Computer laboratory with rows of student workstations',
-    caption: 'Computing laboratory supporting BCA and B.Com Computer Application modules.',
+    caption: 'Computing laboratory supporting Bachelor of Computer Application (BCA) and B.Com with Computer Application modules.',
   },
   {
     id: 'seminar-auditorium-hall',
@@ -210,12 +210,12 @@ export const TOP_ACHIEVERS = [
     badge: 'Undergraduate Merit',
     department: 'Computer Applications',
     departments: ['Computer Applications'],
-    programme: 'BCA (UG)',
+    programme: 'Bachelor of Computer Application (BCA) (UG)',
     courseSlug: 'bca',
     image: '/images/achievers/Screenshot%202026-12-28%20095942.png',
     imageAlt:
-      'Kannur University BCA 6th Semester Examination 2026 Class Toppers',
-    studentName: 'BCA 6th Semester Class Toppers',
+      'Kannur University Bachelor of Computer Application (BCA) 6th Semester Examination 2026 Class Toppers',
+    studentName: 'Bachelor of Computer Application (BCA) 6th Semester Class Toppers',
     achievement: 'Led by Fida Basheer (8.71), Sreelakshmi P (8.51) & Fahmida Yasmin LK (8.27)',
     session: '6th Semester Examination 2026',
     summary:
@@ -242,7 +242,7 @@ export const TOP_ACHIEVERS = [
     badge: 'Undergraduate Merit',
     department: 'Commerce',
     departments: ['Commerce'],
-    programme: 'B.Com Computer Application & Co-operation (UG)',
+    programme: 'B.Com with Computer Application & Co-operation (UG)',
     courseSlug: 'bcom-computer-application',
     image: '/images/achievers/Screenshot%202026-12-28%20100152.png',
     imageAlt:
@@ -258,12 +258,12 @@ export const TOP_ACHIEVERS = [
     badge: 'Undergraduate Merit',
     department: 'Computer Applications & Management',
     departments: ['Computer Applications', 'Management'],
-    programme: 'BCA & BBA (UG)',
+    programme: 'Bachelor of Computer Application (BCA) & BBA (UG)',
     courseSlug: 'bca',
     image: '/images/achievers/Screenshot%202026-12-28%20100140.png',
     imageAlt:
-      'Kannur University FYUGP 3rd Semester Examination Nov 2025 BCA and BBA Class Toppers',
-    studentName: 'BCA & BBA 3rd Semester Class Toppers',
+      'Kannur University FYUGP 3rd Semester Examination Nov 2025 Bachelor of Computer Application (BCA) and BBA Class Toppers',
+    studentName: 'Bachelor of Computer Application (BCA) & BBA 3rd Semester Toppers',
     achievement: 'Ayishathil Sharmina (9.18 SGPA), Aslama AM (9.05 SGPA) & BBA Toppers',
     session: 'FYUGP 3rd Semester — Nov 2025',
     summary:
@@ -274,12 +274,12 @@ export const TOP_ACHIEVERS = [
     badge: 'Undergraduate Merit',
     department: 'Computer Applications & Commerce',
     departments: ['Computer Applications', 'Commerce'],
-    programme: 'BCA & B.Com Co-operation (UG)',
+    programme: 'Bachelor of Computer Application (BCA) & B.Com Co-operation (UG)',
     courseSlug: 'bca',
     image: '/images/achievers/Screenshot%202026-12-28%20100112.png',
     imageAlt:
-      'Kannur University FYUGP 1st Semester Examination Nov 2025 BCA and B.Com Co-operation Class Toppers',
-    studentName: 'BCA & B.Com 1st Semester Class Toppers',
+      'Kannur University FYUGP 1st Semester Examination Nov 2025 Bachelor of Computer Application (BCA) and B.Com Co-operation Class Toppers',
+    studentName: 'Bachelor of Computer Application (BCA) & B.Com 1st Semester Toppers',
     achievement: 'Sanifa MP (9.33 SGPA), Aminath Rifa M (8.48 SGPA) & Theertha P (8.33 SGPA)',
     session: 'FYUGP 1st Semester — Nov 2025',
     summary:

@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import {
   AlertCircle,
+  Bus,
   CheckCircle2,
   Clock,
   ExternalLink,
@@ -10,6 +11,7 @@ import {
   Navigation,
   Phone,
   Send,
+  TrainFront,
 } from 'lucide-react';
 import SEO from '../components/SEO';
 import Breadcrumb from '../components/Breadcrumb';
@@ -250,9 +252,28 @@ export default function Contact() {
                     </h2>
                     <p className="mt-1 text-xs sm:text-sm leading-relaxed text-[#202A26]/85">
                       Located at Kolangattumala, Kaithakkadu P.O. in Padne, accessible via
-                      Cheruvathur along NH-66. Nearest railway hub:{' '}
-                      {COLLEGE_INFO.location.nearestRailway}.
+                      Cheruvathur along NH-66.
                     </p>
+                    <ul className="mt-2.5 space-y-1.5 text-xs text-[#202A26]">
+                      <li className="flex items-center gap-2">
+                        <Bus className="h-3.5 w-3.5 shrink-0 text-[#2E7D50]" aria-hidden="true" />
+                        <span>
+                          <strong className="font-semibold text-[#174B35]">
+                            Nearest NH Bus Stand:
+                          </strong>{' '}
+                          {COLLEGE_INFO.location.nearestBusStand}
+                        </span>
+                      </li>
+                      <li className="flex items-center gap-2">
+                        <TrainFront className="h-3.5 w-3.5 shrink-0 text-[#2E7D50]" aria-hidden="true" />
+                        <span>
+                          <strong className="font-semibold text-[#174B35]">
+                            Nearest Railway Station:
+                          </strong>{' '}
+                          {COLLEGE_INFO.location.nearestRailway}
+                        </span>
+                      </li>
+                    </ul>
                     <a
                       href={COLLEGE_INFO.location.googleMapsQuery}
                       target="_blank"
@@ -442,6 +463,10 @@ export default function Contact() {
                 <p className="text-xs text-[#68756D]">
                   {COLLEGE_INFO.location.addressLine1}, {COLLEGE_INFO.location.addressLine2},{' '}
                   {COLLEGE_INFO.location.district}
+                </p>
+                <p className="mt-1 text-[11px] font-medium text-[#174B35]">
+                  Nearest NH Bus Stand: {COLLEGE_INFO.location.nearestBusStand} • Nearest Railway
+                  Station: {COLLEGE_INFO.location.nearestRailway}
                 </p>
               </div>
               <a

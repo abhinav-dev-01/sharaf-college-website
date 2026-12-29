@@ -25,8 +25,8 @@ const DEPARTMENT_FILTERS = [
 ];
 const PROGRAM_FILTERS = [
   'BBA Travel & Tourism',
-  'B.Com Computer Application',
-  'BCA',
+  'B.Com with Computer Application',
+  'Bachelor of Computer Application (BCA)',
   'B.Sc. Microbiology',
   'M.Sc. Microbiology',
 ];

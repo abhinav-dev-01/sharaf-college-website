@@ -8,11 +8,11 @@ export function buildCollegeSchema() {
     name: COLLEGE_INFO.name,
     alternateName: COLLEGE_INFO.shortName,
     url: SEO_CONFIG.siteUrl,
-    logo: `${SEO_CONFIG.siteUrl}/images/sharaf-college-logo.svg`,
+    logo: `${SEO_CONFIG.siteUrl}/images/sharaf-college-logo.png`,
     image: `${SEO_CONFIG.siteUrl}${SEO_CONFIG.defaultImage}`,
     foundingDate: COLLEGE_INFO.established,
     description:
-      'Sharaf Arts & Science College, Padne, Kasaragod is a self-financing institution established in 2003 by the Khidmath Organisation of Padne (KOP) and affiliated with Kannur University.',
+      'Sharaf Arts & Science College, Padne, Kasaragod is a self-financing institution established in 2003, owned and run by Sharaf Arts & Science College Committee, Padanna and affiliated with Kannur University.',
     telephone: `+91-${COLLEGE_INFO.contact.primaryPhone.replace(/-/g, '')}`,
     email: COLLEGE_INFO.contact.primaryEmail,
     address: {

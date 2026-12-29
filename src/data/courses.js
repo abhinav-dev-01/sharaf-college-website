@@ -38,9 +38,9 @@ export const COURSES = [
   },
   {
     slug: 'bcom-computer-application',
-    name: 'B.Com Computer Application',
-    shortName: 'B.Com Computer Application',
-    programKey: 'B.Com Computer Application',
+    name: 'B.Com with Computer Application',
+    shortName: 'B.Com with Computer Application',
+    programKey: 'B.Com with Computer Application',
     level: 'UG',
     programTypes: ['Undergraduate', 'Degree Programs'],
     department: 'Commerce',
@@ -50,11 +50,11 @@ export const COURSES = [
     verifiedStatus: 'Verified Kannur University Program',
     image: '/images/bcomcs.jpeg',
     imageAlt:
-      'Commerce and computer application student presenting business finance analytics charts with a laptop',
+      'B.Com with Computer Application student presenting business finance analytics charts with a laptop',
     summary:
       'Undergraduate commerce degree blending financial accounting, corporate law, taxation, and banking with practical computer applications and business software.',
     description:
-      'B.Com Computer Application equips students with foundational expertise in accounting, business management, GST, and taxation alongside hands-on computing skills including office automation, database concepts, and computerised accounting.',
+      'B.Com with Computer Application equips students with foundational expertise in accounting, business management, GST, and taxation alongside hands-on computing skills including office automation, database concepts, and computerised accounting.',
     eligibility:
       'Pass in Higher Secondary Examination (10+2) or equivalent recognised by Kannur University, with Commerce or eligible non-commerce streams per University admission rules.',
     highlights: [
@@ -75,9 +75,9 @@ export const COURSES = [
   },
   {
     slug: 'bca',
-    name: 'BCA',
-    shortName: 'BCA',
-    programKey: 'BCA',
+    name: 'Bachelor of Computer Application (BCA)',
+    shortName: 'Bachelor of Computer Application (BCA)',
+    programKey: 'Bachelor of Computer Application (BCA)',
     level: 'UG',
     programTypes: ['Undergraduate', 'Degree Programs'],
     department: 'Computer Applications',
@@ -87,11 +87,11 @@ export const COURSES = [
     verifiedStatus: 'Verified Kannur University Program',
     image: '/images/bca1.jpeg',
     imageAlt:
-      'BCA computer applications student coding software on laptop and monitor',
+      'Bachelor of Computer Application (BCA) student coding software on laptop and monitor',
     summary:
       'Undergraduate computing programme focused on programming fundamentals, database management, web technologies, and software application development.',
     description:
-      'Bachelor of Computer Applications (BCA) focuses on foundational computer science, programming languages, software engineering, and practical laboratory coursework under Kannur University norms.',
+      'Bachelor of Computer Application (BCA) focuses on foundational computer science, programming languages, software engineering, and practical laboratory coursework under Kannur University norms.',
     eligibility:
       'Pass in Higher Secondary Examination (10+2) or equivalent with Mathematics / Computer Science / Informatics Practices as stipulated by Kannur University admission rules.',
     highlights: [

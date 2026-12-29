@@ -4,8 +4,10 @@ import {
   Award,
   BookOpen,
   Building,
+  Bus,
   Compass,
   MapPin,
+  TrainFront,
 } from 'lucide-react';
 import SEO from '../components/SEO';
 import Breadcrumb from '../components/Breadcrumb';
@@ -80,7 +82,7 @@ export default function About() {
                 </div>
                 <div className="col-span-2 border-t border-white/15 pt-2.5">
                   <dt className="text-[11px] uppercase tracking-wider text-[#D5EBDD]">
-                    Managed By
+                    Owned &amp; Run By
                   </dt>
                   <dd className="mt-0.5 font-heading text-sm font-semibold text-white">
                     {COLLEGE_INFO.management.name}
@@ -98,7 +100,7 @@ export default function About() {
           <div className="lg:col-span-6 space-y-4">
             <SectionTitle
               eyebrow="Management & Governance"
-              title={`Managed by ${COLLEGE_INFO.management.name}`}
+              title={`Owned and Run by ${COLLEGE_INFO.management.name}`}
             />
             <p className="text-sm sm:text-[15px] leading-relaxed text-[#68756D]">
               {COLLEGE_INFO.management.description}
@@ -282,6 +284,26 @@ export default function About() {
                 <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#2E7D50]" aria-hidden="true" />
                 <span>{COLLEGE_INFO.location.fullAddress}</span>
               </p>
+              <ul className="mt-3 space-y-1.5 text-xs sm:text-sm text-[#202A26]">
+                <li className="flex items-center gap-2">
+                  <Bus className="h-4 w-4 shrink-0 text-[#2E7D50]" aria-hidden="true" />
+                  <span>
+                    <strong className="font-semibold text-[#174B35]">
+                      Nearest NH Bus Stand:
+                    </strong>{' '}
+                    {COLLEGE_INFO.location.nearestBusStand}
+                  </span>
+                </li>
+                <li className="flex items-center gap-2">
+                  <TrainFront className="h-4 w-4 shrink-0 text-[#2E7D50]" aria-hidden="true" />
+                  <span>
+                    <strong className="font-semibold text-[#174B35]">
+                      Nearest Railway Station:
+                    </strong>{' '}
+                    {COLLEGE_INFO.location.nearestRailway}
+                  </span>
+                </li>
+              </ul>
             </div>
             <div className="mt-5 flex flex-wrap gap-2.5">
               <Link to="/courses" className="btn-primary text-xs sm:text-sm py-2.5 px-4">

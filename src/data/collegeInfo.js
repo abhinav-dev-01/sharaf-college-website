@@ -17,10 +17,10 @@ export const COLLEGE_INFO = {
     { value: 23, suffix: '+', label: 'Years of Excellence' },
   ],
   management: {
-    name: 'Khidmath Organisation of Padne (KOP)',
-    shortName: 'KOP',
+    name: 'Sharaf Arts & Science College Committee, Padanna',
+    shortName: 'College Committee',
     description:
-      'Established and managed by the Khidmath Organisation of Padne (KOP), a community educational trust dedicated to expanding accessible higher education in Padne and neighbouring regions of Kasaragod.',
+      'Owned and run by Sharaf Arts & Science College Committee, Padanna, dedicated to expanding accessible higher education in Padne and neighbouring regions of Kasaragod.',
   },
   location: {
     short: 'Padne, Kasaragod, Kerala',
@@ -38,11 +38,12 @@ export const COLLEGE_INFO = {
       longitude: 75.1458,
     },
     googleMapsQuery:
-      'https://www.google.com/maps/search/?api=1&query=Sharaf+Arts+and+Science+College+Padne+Kasaragod+Kerala',
+      'https://www.google.com/maps/search/?api=1&query=Sharaf+Arts+%26+Science+College,+Padne,+Kasaragod,+Kerala',
     googleMapsEmbedUrl:
-      'https://www.google.com/maps?q=12.1765,75.1458&z=15&output=embed',
-    nearestTown: 'Cheruvathur (approx. 5 km)',
-    nearestRailway: 'Cheruvathur Railway Station',
+      'https://www.google.com/maps?q=Sharaf+Arts+%26+Science+College,+Padne,+Kasaragod,+Kerala&z=16&output=embed',
+    nearestTown: 'Cheruvathur (3 KM)',
+    nearestBusStand: 'Cheruvathur 3 KM',
+    nearestRailway: 'Cheruvathur 2.5 KM',
   },
   contact: {
     phones: ['04672080800'],
@@ -62,7 +63,7 @@ export const COLLEGE_INFO = {
     designation: 'Principal, Sharaf Arts & Science College, Padne',
     isPlaceholder: true,
     message: [
-      'Welcome to Sharaf Arts & Science College, Padne. Since our establishment in 2003 under the Khidmath Organisation of Padne (KOP), our institution has been committed to bringing quality higher education within reach of students across Padne and Kasaragod district.',
+      'Welcome to Sharaf Arts & Science College, Padne. Owned and run by Sharaf Arts & Science College Committee, Padanna since our establishment in 2003, our institution has been committed to bringing quality higher education within reach of students across Padne and Kasaragod district.',
       'Affiliated with Kannur University, our undergraduate and postgraduate programmes combine academic rigour, practical laboratory training, and ethical values to prepare learners for higher studies, careers, and responsible citizenship.',
       '[Placeholder Notice: This message is prepared for review and personalisation by the current Principal of Sharaf Arts & Science College.]',
     ],
@@ -81,7 +82,7 @@ export const COLLEGE_INFO = {
       year: '2003',
       title: 'Foundation of the Institution',
       description:
-        'Sharaf Arts & Science College was established in 2003 by the Khidmath Organisation of Padne (KOP) to address higher education access in Padne and nearby coastal communities, particularly encouraging higher education opportunities for young women.',
+        'Sharaf Arts & Science College was established in 2003, owned and run by Sharaf Arts & Science College Committee, Padanna to address higher education access in Padne and nearby coastal communities, particularly encouraging higher education opportunities for young women.',
     },
     {
       year: 'Affiliation',

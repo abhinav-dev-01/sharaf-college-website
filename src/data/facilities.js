@@ -34,7 +34,7 @@ export const FACILITIES = [
     image: '/images/sharaf-college-computer-lab.webp',
     imageAlt: 'College computer laboratory with rows of desktop workstations at Sharaf College',
     shortDescription:
-      'Dedicated computing facility supporting BCA and B.Com Computer Application modules, programming practicals, accounting software, and student projects.',
+      'Dedicated computing facility supporting Bachelor of Computer Application (BCA) and B.Com with Computer Application modules, programming practicals, accounting software, and student projects.',
     details: [
       'Desktop workstations arranged for guided practical sessions and individual hands-on assignments.',
       'Supports coursework in office productivity tools, database fundamentals, and computerised accounting.',
@@ -92,8 +92,8 @@ export const FACILITIES = [
     shortDescription:
       'Accessible location near Cheruvathur with regional road connectivity across Padne, Trikaripur, and neighbouring Kasaragod towns.',
     details: [
-      'Located at Kolangattumala, Kaithakkadu P.O., Padne, accessible via Cheruvathur.',
-      'Nearest railway hub: Cheruvathur Railway Station, with frequent local bus services nearby.',
+      'Located at Kolangattumala, Kaithakkadu P.O., Padne, accessible via Cheruvathur along NH-66.',
+      'Nearest NH Bus Stand: Cheruvathur 3 KM • Nearest Railway Station: Cheruvathur 2.5 KM.',
       'Verify current college bus routes and schedules directly with the College Office.',
     ],
   },

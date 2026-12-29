@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import { MapPin, Phone, Mail, Clock, ExternalLink } from 'lucide-react';
 import { COLLEGE_INFO } from '../data/collegeInfo';
 import { COURSES } from '../data/courses';
-import logoSvg from '../assets/logo/sharaf-logo.svg';
+import collegeLogo from '../assets/logo/sharaf-logo.png';
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
@@ -15,11 +15,11 @@ export default function Footer() {
           <div className="space-y-3">
             <div className="flex items-center gap-2.5">
               <img
-                src={logoSvg}
+                src={collegeLogo}
                 alt="Sharaf Arts & Science College Logo"
-                width={38}
-                height={38}
-                className="h-9 w-9 rounded-lg bg-white/10 p-0.5"
+                width={42}
+                height={42}
+                className="h-10 w-10 shrink-0 object-contain"
               />
               <div>
                 <h2 className="font-heading text-sm sm:text-base font-bold text-white leading-snug">
@@ -31,7 +31,7 @@ export default function Footer() {
               </div>
             </div>
             <p className="text-xs leading-relaxed text-white/80">
-              Established in {COLLEGE_INFO.established} by the {COLLEGE_INFO.management.name}.
+              Established in {COLLEGE_INFO.established}. Owned and run by {COLLEGE_INFO.management.name}.
               Affiliated to {COLLEGE_INFO.affiliation} and approved by the Government of Kerala.
             </p>
             <div className="inline-flex items-center rounded-md bg-white/10 px-2.5 py-1 text-[11px] font-medium text-primary-light">
@@ -92,11 +92,19 @@ export default function Footer() {
             <ul className="mt-2.5 space-y-2 text-[13px] text-white/85">
               <li className="flex items-start gap-2">
                 <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-primary-soft" aria-hidden="true" />
-                <span className="text-xs leading-relaxed">
-                  {COLLEGE_INFO.location.addressLine1}, {COLLEGE_INFO.location.addressLine2},{' '}
-                  {COLLEGE_INFO.location.district}, {COLLEGE_INFO.location.state} –{' '}
-                  {COLLEGE_INFO.location.pinCode}
-                </span>
+                <div className="text-xs leading-relaxed">
+                  <span>
+                    {COLLEGE_INFO.location.addressLine1}, {COLLEGE_INFO.location.addressLine2},{' '}
+                    {COLLEGE_INFO.location.district}, {COLLEGE_INFO.location.state} –{' '}
+                    {COLLEGE_INFO.location.pinCode}
+                  </span>
+                  <span className="mt-1 block text-[11px] text-white/75">
+                    Nearest NH Bus Stand: {COLLEGE_INFO.location.nearestBusStand}
+                  </span>
+                  <span className="block text-[11px] text-white/75">
+                    Nearest Railway Station: {COLLEGE_INFO.location.nearestRailway}
+                  </span>
+                </div>
               </li>
               <li className="flex items-start gap-2">
                 <Phone className="mt-0.5 h-3.5 w-3.5 shrink-0 text-primary-soft" aria-hidden="true" />
@@ -150,7 +158,7 @@ export default function Footer() {
       <div className="border-t border-white/10 bg-black/15">
         <div className="container-page flex flex-col sm:flex-row items-center justify-between gap-2 py-3.5 text-[11px] sm:text-xs text-white/75">
           <p>
-            © {currentYear} {COLLEGE_INFO.name}, Padne. Managed by {COLLEGE_INFO.management.name}.
+            © {currentYear} {COLLEGE_INFO.name}, Padne. Owned and run by {COLLEGE_INFO.management.name}.
           </p>
           <p>Affiliated to {COLLEGE_INFO.affiliation}, Kerala</p>
         </div>

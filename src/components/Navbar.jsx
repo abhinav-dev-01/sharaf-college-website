@@ -3,7 +3,7 @@ import { Link, NavLink, useLocation } from 'react-router-dom';
 import { Menu, X, GraduationCap, ChevronRight } from 'lucide-react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { COLLEGE_INFO } from '../data/collegeInfo';
-import logoSvg from '../assets/logo/sharaf-logo.svg';
+import collegeLogo from '../assets/logo/sharaf-logo.png';
 
 export const NAV_ITEMS = [
   { label: 'Home', to: '/' },
@@ -48,18 +48,18 @@ export default function Navbar() {
             aria-label="Sharaf Arts & Science College Home"
           >
             <img
-              src={logoSvg}
+              src={collegeLogo}
               alt="Sharaf Arts & Science College Emblem"
-              width={42}
-              height={42}
-              className="h-10 w-10 sm:h-11 sm:w-11 shrink-0 rounded-xl"
+              width={44}
+              height={44}
+              className="h-10 w-10 sm:h-11 sm:w-11 shrink-0 object-contain"
             />
             <div className="min-w-0">
-              <span className="block truncate font-heading text-sm sm:text-base font-bold text-primary-dark leading-tight">
-                {COLLEGE_INFO.name}
+              <span className="block truncate font-heading text-[13px] sm:text-[15px] xl:text-base font-bold text-primary-dark leading-tight">
+                {COLLEGE_INFO.name} Padne
               </span>
               <span className="block truncate text-[11px] sm:text-xs font-semibold text-ink-muted">
-                {COLLEGE_INFO.location.short} • {COLLEGE_INFO.affiliation}
+                {COLLEGE_INFO.location.state ? `Kasaragod, ${COLLEGE_INFO.location.state}` : 'Kasaragod, Kerala'} • {COLLEGE_INFO.affiliation}
               </span>
             </div>
           </Link>

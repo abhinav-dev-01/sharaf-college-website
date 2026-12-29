@@ -210,10 +210,16 @@ export default function Home() {
                       </li>
                       <li className="flex items-start gap-2">
                         <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#2E7D50]" aria-hidden="true" />
-                        <span>
-                          {COLLEGE_INFO.location.addressLine1}, {COLLEGE_INFO.location.addressLine2},{' '}
-                          {COLLEGE_INFO.location.district}
-                        </span>
+                        <div>
+                          <span>
+                            {COLLEGE_INFO.location.addressLine1}, {COLLEGE_INFO.location.addressLine2},{' '}
+                            {COLLEGE_INFO.location.district}
+                          </span>
+                          <span className="mt-1 block text-xs text-ink-muted">
+                            Nearest NH Bus Stand: {COLLEGE_INFO.location.nearestBusStand} • Nearest
+                            Railway Station: {COLLEGE_INFO.location.nearestRailway}
+                          </span>
+                        </div>
                       </li>
                       <li className="flex items-start gap-2">
                         <BookOpen className="mt-0.5 h-4 w-4 shrink-0 text-[#2E7D50]" aria-hidden="true" />

@@ -10,9 +10,9 @@ export const COURSE_WHATSAPP_MESSAGES = {
   'bba-travel-and-tourism':
     'Hello Sharaf Arts & Science College, I am interested in the BBA Travel and Tourism programme. Please share the course details and admission information.',
   'bcom-computer-application':
-    'Hello Sharaf Arts & Science College, I am interested in the B.Com Computer Applications programme. Please share more details about the course and admission.',
+    'Hello Sharaf Arts & Science College, I am interested in the B.Com with Computer Application programme. Please share more details about the course and admission.',
   bca:
-    'Hello Sharaf Arts & Science College, I am interested in the BCA programme. Please share the course details and admission information.',
+    'Hello Sharaf Arts & Science College, I am interested in the Bachelor of Computer Application (BCA) programme. Please share the course details and admission information.',
 };
 
 /**
