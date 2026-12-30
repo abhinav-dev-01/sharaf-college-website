@@ -6,7 +6,7 @@ export const SEO_CONFIG = {
   siteName: 'Sharaf Arts & Science College',
   shortName: 'Sharaf College Padne',
   // Placeholder: OFFICIAL_DOMAIN — Set VITE_SITE_URL in .env or replace default below
-  siteUrl: (import.meta.env?.VITE_SITE_URL || 'https://www.sharafcollege.com').replace(/\/$/, ''),
+  siteUrl: (import.meta.env?.VITE_SITE_URL || 'https://sharafcollegepadne.com').replace(/\/$/, ''),
   // Placeholder: GOOGLE_SEARCH_CONSOLE_VERIFICATION
   googleSiteVerification:
     import.meta.env?.VITE_GSC_VERIFICATION || 'GOOGLE_SEARCH_CONSOLE_VERIFICATION',

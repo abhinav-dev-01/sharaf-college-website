@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.sharafcollege.com/sitemap.xml
+Sitemap: https://sharafcollegepadne.com/sitemap.xml

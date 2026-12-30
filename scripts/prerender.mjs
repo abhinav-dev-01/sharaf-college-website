@@ -68,8 +68,8 @@ async function prerender() {
   }
 
   // Generate sitemap.xml in dist/ and public/
-  const siteUrl = (process.env.VITE_SITE_URL || 'https://www.sharafcollege.com').replace(/\/$/, '');
-  const lastMod = new Date().toISOString().split('T')[0];
+  const siteUrl = (process.env.VITE_SITE_URL || 'https://sharafcollegepadne.com').replace(/\/$/, '');
+  const lastMod = '2026-12-30';
 
   const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">

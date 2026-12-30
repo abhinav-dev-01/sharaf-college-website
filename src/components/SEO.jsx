@@ -11,7 +11,7 @@ export default function SEO({
   noindex = false,
   structuredData = [],
 }) {
-  const canonicalUrl = `${SEO_CONFIG.siteUrl}${path === '/' ? '' : path}`;
+  const canonicalUrl = `${SEO_CONFIG.siteUrl}${path === '/' ? '/' : path}`;
   const fullImageUrl = image.startsWith('http') ? image : `${SEO_CONFIG.siteUrl}${image}`;
   const schemas = Array.isArray(structuredData) ? structuredData : [structuredData];
 
