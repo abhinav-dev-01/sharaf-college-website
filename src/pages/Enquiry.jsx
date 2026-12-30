@@ -330,7 +330,7 @@ export default function Enquiry() {
 
             <div className="mt-6 flex flex-wrap items-center justify-between gap-2 border-t border-[#E4EBE5] pt-4 text-xs text-[#68756D]">
               <span>Direct Admissions WhatsApp Helpdesk</span>
-              <span>Mon–Fri: 9:30 AM – 4:30 PM</span>
+              <span>Mon–Sat: 9:30 AM – 4:30 PM (Closed 2nd Sat, Sun &amp; Holidays)</span>
             </div>
           </div>
 

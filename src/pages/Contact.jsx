@@ -134,7 +134,7 @@ export default function Contact() {
                 </div>
                 <div className="flex items-center justify-between gap-3 border-t border-white/15 pt-2.5">
                   <dt className="text-[#D5EBDD]">Office Hours</dt>
-                  <dd className="font-medium text-white">Mon–Fri, 9:30 AM – 4:30 PM</dd>
+                  <dd className="font-medium text-white">Mon–Sat, 9:30 AM – 4:30 PM</dd>
                 </div>
               </dl>
             </div>

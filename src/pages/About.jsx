@@ -12,7 +12,6 @@ import {
 import SEO from '../components/SEO';
 import Breadcrumb from '../components/Breadcrumb';
 import SectionTitle from '../components/SectionTitle';
-import PrincipalMessageSection from '../components/PrincipalMessageSection';
 import { PAGE_SEO } from '../utils/seoConfig';
 import { buildBreadcrumbSchema, buildCollegeSchema } from '../utils/structuredData';
 import { COLLEGE_INFO } from '../data/collegeInfo';
@@ -146,9 +145,6 @@ export default function About() {
           </div>
         </div>
       </section>
-
-      {/* Principal's Message (Same as Homepage Section, Placed Above Vision & Mission) */}
-      <PrincipalMessageSection />
 
       {/* Vision & Mission */}
       <section className="border-b border-[#E4EBE5] bg-white py-10 sm:py-12">

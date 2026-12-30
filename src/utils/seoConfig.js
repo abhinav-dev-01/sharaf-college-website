@@ -35,11 +35,11 @@ export const PAGE_SEO = {
   about: {
     title: 'About Us | Sharaf Arts & Science College, Padne',
     description:
-      'Learn about Sharaf Arts & Science College, established in 2003, owned and run by Sharaf Arts & Science College Committee, Padanna and affiliated with Kannur University.',
+      'Learn about Sharaf Arts & Science College, established in 2003, owned and run by Sharaf Arts & Science College Committee, Padne and affiliated with Kannur University.',
     path: '/about',
     keywords: [
       'About Sharaf Arts and Science College',
-      'Sharaf Arts and Science College Committee Padanna',
+      'Sharaf Arts and Science College Committee Padne',
       'Kannur University Affiliated College',
       'Higher Education in Padne Kasaragod',
     ],

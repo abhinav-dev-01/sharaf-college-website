@@ -6,7 +6,7 @@ const FAQ_ITEMS = [
   {
     question: 'Which university is Sharaf Arts & Science College affiliated to?',
     answer:
-      'Sharaf Arts & Science College, Padne is affiliated with Kannur University and approved by the Government of Kerala as a self-financing college established in 2003, owned and run by Sharaf Arts & Science College Committee, Padanna.',
+      'Sharaf Arts & Science College, Padne is affiliated with Kannur University and approved by the Government of Kerala as a self-financing college established in 2003, owned and run by Sharaf Arts & Science College Committee, Padne.',
   },
   {
     question: 'What undergraduate and postgraduate programmes are offered?',
@@ -31,7 +31,7 @@ const FAQ_ITEMS = [
   {
     question: 'What are the College Office hours for enquiries?',
     answer:
-      'The College Office is open Monday to Friday from 9:30 AM to 4:30 PM and on Saturday from 9:30 AM to 1:00 PM. Confirm office timings before visiting on 04672080800.',
+      'The College Office is open Monday to Saturday from 9:30 AM to 4:30 PM, and closed on Second Saturdays, Sundays, and Public Holidays. Confirm office timings before visiting on 04672080800.',
   },
 ];
 

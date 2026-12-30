@@ -31,4 +31,4 @@ npm run preview
    - Set `VITE_GOOGLE_APPS_SCRIPT_URL` in `.env` to enable online submission. If left unset, forms will never display a fake success message and instead guide visitors to send via email (`mailto:`) or phone (`04672080800`).
 3. **Institutional Content & Photos**:
    - Replace representative WebP images in `public/images/` with official campus photography while preserving filenames or updating `src/data/`.
-   - Update `[Principal Name — To Be Updated]` in `src/data/collegeInfo.js`, confirm active-session courses in `src/data/courses.js`, and update notices in `src/data/events.js`.
+   - Confirm active-session courses in `src/data/courses.js` and institutional details in `src/data/collegeInfo.js`.

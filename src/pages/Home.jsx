@@ -21,7 +21,6 @@ import FacilityCard from '../components/FacilityCard';
 import HomeGallerySection from '../components/HomeGallerySection';
 import HomeAcademicsSection from '../components/HomeAcademicsSection';
 import HomeFaqSection from '../components/HomeFaqSection';
-import PrincipalMessageSection from '../components/PrincipalMessageSection';
 import WelcomeAboutSection from '../components/WelcomeAboutSection';
 import { PAGE_SEO } from '../utils/seoConfig';
 import { buildCollegeSchema } from '../utils/structuredData';
@@ -182,10 +181,7 @@ export default function Home() {
           {/* 2. Welcome / About the College — Overlapping Image Composition */}
           <WelcomeAboutSection />
 
-          {/* 3. Principal's Message — Overlapping Portrait Card Layout */}
-          <PrincipalMessageSection />
-
-          {/* 3B. About the Institution (Retained Separately) */}
+          {/* 3. About the Institution (Retained Separately) */}
           <section className="border-b border-surface-border bg-white py-12 sm:py-14">
             <div className="container-page">
               <div className="rounded-panel border border-surface-border bg-[#E8F5E9] p-6 sm:p-8 lg:p-10">
