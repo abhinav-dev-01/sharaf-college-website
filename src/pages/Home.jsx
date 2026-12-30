@@ -23,7 +23,7 @@ import HomeAcademicsSection from '../components/HomeAcademicsSection';
 import HomeFaqSection from '../components/HomeFaqSection';
 import WelcomeAboutSection from '../components/WelcomeAboutSection';
 import { PAGE_SEO } from '../utils/seoConfig';
-import { buildCollegeSchema } from '../utils/structuredData';
+import { buildBreadcrumbSchema, buildCollegeSchema, buildWebSiteSchema } from '../utils/structuredData';
 import { COLLEGE_INFO } from '../data/collegeInfo';
 import { FACILITIES } from '../data/facilities';
 
@@ -74,7 +74,7 @@ export default function Home() {
         description={PAGE_SEO.home.description}
         path={PAGE_SEO.home.path}
         keywords={PAGE_SEO.home.keywords}
-        structuredData={[buildCollegeSchema()]}
+        structuredData={[buildCollegeSchema(), buildWebSiteSchema(), buildBreadcrumbSchema([])]}
       />
 
       <div className="relative">
@@ -85,6 +85,7 @@ export default function Home() {
             alt="Sharaf Arts & Science College campus building and courtyard in Padne, Kasaragod"
             width={1600}
             height={900}
+            loading="eager"
             fetchpriority="high"
             style={prefersReducedMotion ? undefined : { scale: heroScale }}
             className="absolute inset-0 h-full w-full object-cover object-[50%_38%] will-change-transform"
@@ -118,13 +119,17 @@ export default function Home() {
                 <span>Affiliated to {COLLEGE_INFO.affiliation} • Established {COLLEGE_INFO.established}</span>
               </span>
 
-              <h1 className="mt-5 font-heading text-[28px] sm:text-5xl lg:text-[54px] font-bold tracking-tight text-white leading-[1.15]">
-                {COLLEGE_INFO.tagline}
+              <h1 className="mt-5 font-heading text-[26px] sm:text-4xl lg:text-[46px] font-bold tracking-tight text-white leading-[1.15]">
+                Sharaf Arts &amp; Science College, Padne, Kasaragod
               </h1>
 
-              <p className="mt-4 sm:mt-5 max-w-2xl text-sm sm:text-lg leading-relaxed text-white/95">
+              <p className="mt-2.5 font-heading text-base sm:text-xl font-semibold text-[#E8F5E9]">
+                {COLLEGE_INFO.tagline}
+              </p>
+
+              <p className="mt-3 sm:mt-4 max-w-2xl text-sm sm:text-lg leading-relaxed text-white/95">
                 Welcome to {COLLEGE_INFO.name}, {COLLEGE_INFO.location.short}. Empowering students
-                across Kasaragod with quality undergraduate and postgraduate education in
+                across Northern Kerala with quality undergraduate and postgraduate education in
                 Microbiology, Commerce, Management, and Computer Applications.
               </p>
 

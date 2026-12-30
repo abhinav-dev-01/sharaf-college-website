@@ -7,6 +7,7 @@ export default function SEO({
   path = '/',
   keywords = [],
   image = SEO_CONFIG.defaultImage,
+  imageAlt,
   type = 'website',
   noindex = false,
   structuredData = [],
@@ -32,6 +33,7 @@ export default function SEO({
       <meta property="og:description" content={description} />
       <meta property="og:url" content={canonicalUrl} />
       <meta property="og:image" content={fullImageUrl} />
+      <meta property="og:image:alt" content={imageAlt || title} />
 
       {/* Twitter Card */}
       <meta name="twitter:card" content={SEO_CONFIG.twitterCard} />

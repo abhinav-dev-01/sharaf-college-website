@@ -6,8 +6,12 @@ export function buildCollegeSchema() {
     '@context': 'https://schema.org',
     '@type': 'CollegeOrUniversity',
     name: COLLEGE_INFO.name,
-    alternateName: COLLEGE_INFO.shortName,
-    url: SEO_CONFIG.siteUrl,
+    alternateName: [
+      COLLEGE_INFO.shortName,
+      'Sharaf College Padne',
+      'Sharaf Arts & Science College, Padne',
+    ],
+    url: `${SEO_CONFIG.siteUrl}/`,
     logo: `${SEO_CONFIG.siteUrl}/images/sharaf-college-logo.png`,
     image: `${SEO_CONFIG.siteUrl}${SEO_CONFIG.defaultImage}`,
     foundingDate: COLLEGE_INFO.established,
@@ -23,6 +27,10 @@ export function buildCollegeSchema() {
       postalCode: COLLEGE_INFO.location.pinCode,
       addressCountry: 'IN',
     },
+    areaServed: [
+      { '@type': 'AdministrativeArea', name: 'Kasaragod' },
+      { '@type': 'State', name: 'Kerala' },
+    ],
     geo: {
       '@type': 'GeoCoordinates',
       latitude: COLLEGE_INFO.location.coordinates.latitude,
@@ -39,15 +47,28 @@ export function buildCollegeSchema() {
   };
 }
 
-export function buildBreadcrumbSchema(items) {
+export function buildWebSiteSchema() {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: SEO_CONFIG.siteName,
+    alternateName: [COLLEGE_INFO.shortName, 'Sharaf College Padne'],
+    url: `${SEO_CONFIG.siteUrl}/`,
+  };
+}
+
+export function buildBreadcrumbSchema(items = []) {
+  const hasHome = items.length > 0 && items[0]?.path === '/';
+  const normalizedItems = hasHome ? items : [{ name: 'Home', path: '/' }, ...items];
+
   return {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
-    itemListElement: items.map((item, idx) => ({
+    itemListElement: normalizedItems.map((item, idx) => ({
       '@type': 'ListItem',
       position: idx + 1,
       name: item.name,
-      item: `${SEO_CONFIG.siteUrl}${item.path}`,
+      item: `${SEO_CONFIG.siteUrl}${item.path === '/' ? '/' : item.path}`,
     })),
   };
 }
@@ -61,7 +82,7 @@ export function buildCourseSchema(course) {
     provider: {
       '@type': 'CollegeOrUniversity',
       name: COLLEGE_INFO.name,
-      sameAs: SEO_CONFIG.siteUrl,
+      sameAs: `${SEO_CONFIG.siteUrl}/`,
     },
     educationalCredentialAwarded: course.level === 'PG' ? 'Postgraduate Degree' : 'Undergraduate Degree',
     timeRequired: course.duration,

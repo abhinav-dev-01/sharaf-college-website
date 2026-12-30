@@ -236,10 +236,7 @@ export default function Courses() {
         path={PAGE_SEO.courses.path}
         keywords={PAGE_SEO.courses.keywords}
         structuredData={[
-          buildBreadcrumbSchema([
-            { name: 'Courses', path: '/courses' },
-            { name: 'Programs and Degrees', path: '/courses' },
-          ]),
+          buildBreadcrumbSchema([{ name: 'Courses', path: '/courses' }]),
         ]}
       />
 

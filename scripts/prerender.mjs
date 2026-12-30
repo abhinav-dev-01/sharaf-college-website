@@ -75,13 +75,9 @@ async function prerender() {
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${STATIC_ROUTES.map((route) => {
   const loc = `${siteUrl}${route === '/' ? '/' : route}`;
-  const priority = route === '/' ? '1.0' : route.startsWith('/courses/') ? '0.8' : '0.9';
-  const changefreq = 'monthly';
   return `  <url>
     <loc>${loc}</loc>
     <lastmod>${lastMod}</lastmod>
-    <changefreq>${changefreq}</changefreq>
-    <priority>${priority}</priority>
   </url>`;
 }).join('\n')}
 </urlset>

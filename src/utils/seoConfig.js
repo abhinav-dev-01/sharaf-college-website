@@ -3,9 +3,9 @@
  * Replace placeholder values before production deployment or set VITE_* environment variables.
  */
 export const SEO_CONFIG = {
-  siteName: 'Sharaf Arts & Science College',
+  siteName: 'Sharaf Arts & Science College, Padne',
   shortName: 'Sharaf College Padne',
-  // Placeholder: OFFICIAL_DOMAIN — Set VITE_SITE_URL in .env or replace default below
+  // Official production domain (non-www canonical)
   siteUrl: (import.meta.env?.VITE_SITE_URL || 'https://sharafcollegepadne.com').replace(/\/$/, ''),
   // Placeholder: GOOGLE_SEARCH_CONSOLE_VERIFICATION
   googleSiteVerification:
@@ -19,37 +19,40 @@ export const SEO_CONFIG = {
 
 export const PAGE_SEO = {
   home: {
-    title: 'Sharaf Arts & Science College, Padne, Kasaragod',
+    title: 'Sharaf Arts & Science College, Padne | Kasaragod',
     description:
-      'Sharaf Arts & Science College, Padne, Kasaragod, affiliated with Kannur University. Explore academic programs, college facilities, campus activities and admission information.',
+      'Official website of Sharaf Arts & Science College, Padne, Kasaragod, affiliated to Kannur University. Explore academic programmes, admissions, campus facilities and college activities.',
     path: '/',
     keywords: [
+      'Sharaf College',
       'Sharaf Arts and Science College',
       'Sharaf College Padne',
+      'Sharaf College Kasaragod',
+      'Sharaf Arts & Science College Padne',
+      'Sharaf College Kannur University',
       'Arts and Science College in Kasaragod',
-      'College in Padne',
-      'Degree College in Kasaragod',
-      'Kannur University Affiliated College in Kasaragod',
     ],
   },
   about: {
-    title: 'About Us | Sharaf Arts & Science College, Padne',
+    title: 'About Sharaf Arts & Science College, Padne | Kasaragod',
     description:
-      'Learn about Sharaf Arts & Science College, established in 2003, owned and run by Sharaf Arts & Science College Committee, Padne and affiliated with Kannur University.',
+      'Learn about Sharaf Arts & Science College, Padne, established in 2003, owned and run by Sharaf Arts & Science College Committee, Padne, and committed to higher education in Kasaragod.',
     path: '/about',
     keywords: [
       'About Sharaf Arts and Science College',
+      'Sharaf College Padne History',
       'Sharaf Arts and Science College Committee Padne',
-      'Kannur University Affiliated College',
-      'Higher Education in Padne Kasaragod',
+      'Kannur University Affiliated College Kasaragod',
+      'Higher Education in Northern Kerala',
     ],
   },
   courses: {
-    title: 'Courses & Academic Programs | Sharaf Arts & Science College',
+    title: 'Courses at Sharaf Arts & Science College, Padne | Kasaragod',
     description:
-      'Explore undergraduate and postgraduate degree programs at Sharaf Arts & Science College, Padne, affiliated with Kannur University: BBA Travel and Tourism Management, B.Com with Computer Application, Bachelor of Computer Application (BCA), B.Sc. Microbiology, and M.Sc. Microbiology.',
+      'Explore undergraduate and postgraduate programmes at Sharaf Arts & Science College, Padne, including BBA Travel & Tourism, B.Com with Computer Application, BCA, B.Sc. Microbiology and M.Sc. Microbiology.',
     path: '/courses',
     keywords: [
+      'Courses at Sharaf College Padne',
       'BBA Travel and Tourism Kasaragod',
       'B.Com with Computer Application Kasaragod',
       'Bachelor of Computer Application BCA College in Kasaragod',
@@ -60,7 +63,7 @@ export const PAGE_SEO = {
   facilities: {
     title: 'Campus Facilities | Sharaf Arts & Science College, Padne',
     description:
-      'Discover the library, microbiology laboratory, computer lab, classrooms, seminar hall, sports grounds, and campus facilities at Sharaf College, Padne.',
+      'Discover the library, microbiology laboratory, computer lab, classrooms, seminar hall, sports grounds, and campus facilities at Sharaf Arts & Science College, Padne.',
     path: '/facilities',
     keywords: [
       'Sharaf College Facilities',
@@ -70,9 +73,9 @@ export const PAGE_SEO = {
     ],
   },
   gallery: {
-    title: 'Campus Gallery | Sharaf Arts & Science College, Padne',
+    title: 'College Gallery | Sharaf Arts & Science College, Padne',
     description:
-      'Browse photos of campus buildings, laboratories, library, academic events, cultural activities, and student life at Sharaf Arts & Science College, Padne.',
+      'Explore campus life, college events, academic activities and student achievements at Sharaf Arts & Science College, Padne, Kasaragod.',
     path: '/gallery',
     keywords: [
       'Sharaf College Gallery',
@@ -81,9 +84,9 @@ export const PAGE_SEO = {
     ],
   },
   contact: {
-    title: 'Contact Us & Campus Location | Sharaf Arts & Science College',
+    title: 'Contact Sharaf Arts & Science College, Padne | Kasaragod',
     description:
-      'Contact Sharaf Arts & Science College, Kolangattumala, Kaithakkadu P.O., Padne, Kasaragod, Kerala. View phone numbers, email, office hours, and campus directions.',
+      'Contact Sharaf Arts & Science College, Padne, Kasaragod for admission enquiries, course information, office hours and campus directions.',
     path: '/contact',
     keywords: [
       'Sharaf College Contact Number',
@@ -92,9 +95,9 @@ export const PAGE_SEO = {
     ],
   },
   enquiry: {
-    title: 'Academic & Admission Enquiry | Sharaf Arts & Science College',
+    title: 'Admission Enquiry | Sharaf Arts & Science College, Padne',
     description:
-      'Enquire about UG and PG degree programmes (BBA Travel & Tourism Management, B.Com with Computer Application, Bachelor of Computer Application (BCA), B.Sc. Microbiology, M.Sc. Microbiology) at Sharaf Arts & Science College, Padne.',
+      'Enquire about UG and PG degree programmes (BBA Travel & Tourism Management, B.Com with Computer Application, BCA, B.Sc. Microbiology, M.Sc. Microbiology) at Sharaf Arts & Science College, Padne.',
     path: '/enquiry',
     keywords: [
       'Sharaf College Admission Enquiry',
@@ -103,7 +106,7 @@ export const PAGE_SEO = {
     ],
   },
   notFound: {
-    title: 'Page Not Found | Sharaf Arts & Science College',
+    title: 'Page Not Found | Sharaf Arts & Science College, Padne',
     description:
       'The requested page could not be found on the Sharaf Arts & Science College, Padne website.',
     path: '/404',
