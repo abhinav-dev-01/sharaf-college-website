@@ -38,9 +38,9 @@ export const COLLEGE_INFO = {
       longitude: 75.1458,
     },
     googleMapsQuery:
-      'https://www.google.com/maps/search/?api=1&query=Sharaf+Arts+%26+Science+College,+Padne,+Kasaragod,+Kerala',
+      'https://www.google.com/maps/search/?api=1&query=Sharaf+College+Kaithakkad,+Kolangattumala,+Kasaragod,+Kerala',
     googleMapsEmbedUrl:
-      'https://www.google.com/maps?q=Sharaf+Arts+%26+Science+College,+Padne,+Kasaragod,+Kerala&z=16&output=embed',
+      'https://www.google.com/maps?q=Sharaf+College+Kaithakkad,+Kolangattumala,+Kasaragod,+Kerala&z=16&output=embed',
     nearestTown: 'Cheruvathur (3 KM)',
     nearestBusStand: 'Cheruvathur 3 KM',
     nearestRailway: 'Cheruvathur 2.5 KM',

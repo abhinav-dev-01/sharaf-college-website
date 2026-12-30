@@ -249,11 +249,11 @@ export default function Courses() {
       {/* 2. Full-Width Hero Banner */}
       <section className="relative overflow-hidden bg-[#174B35] text-white">
         <img
-          src="/images/sharaf-college-campus-padanna.webp"
-          alt="Sharaf Arts & Science College academic building in Padanna, Kasaragod"
+          src="/images/college.jpeg"
+          alt="Sharaf Arts & Science College campus courtyard and academic building in Padne, Kasaragod"
           width={1600}
-          height={600}
-          className="absolute inset-0 h-full w-full object-cover object-center"
+          height={900}
+          className="absolute inset-0 h-full w-full object-cover object-[50%_38%]"
         />
         <div
           aria-hidden="true"
